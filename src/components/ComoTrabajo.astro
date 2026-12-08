@@ -1,0 +1,174 @@
+---
+import Charla from "@phosphor-icons/core/bold/chat-circle-dots-bold.svg";
+import Propuesta from "@phosphor-icons/core/bold/clipboard-text-bold.svg";
+import Codigo from "@phosphor-icons/core/bold/code-bold.svg";
+import Cohete from "@phosphor-icons/core/bold/rocket-launch-bold.svg";
+
+// RELLENO: pasos provisionales. Reemplázalos por tu proceso real antes de publicar.
+const pasos = [
+  {
+    titulo: "Conversamos",
+    texto: "Me cuentas tu idea o el problema de tu negocio por WhatsApp.",
+    Icono: Charla,
+  },
+  {
+    titulo: "Propuesta",
+    texto: "Te envío una propuesta con lo que haremos y cómo lo haremos.",
+    Icono: Propuesta,
+  },
+  {
+    titulo: "Diseño y desarrollo",
+    texto: "Construyo la solución y te muestro avances para que opines.",
+    Icono: Codigo,
+  },
+  {
+    titulo: "Entrega",
+    texto: "Publicamos el proyecto y te explico cómo usarlo.",
+    Icono: Cohete,
+  },
+];
+---
+
+<section class="como-trabajo" id="como-trabajo" aria-labelledby="como-trabajo-titulo">
+  <div class="contenedor">
+    <div class="encabezado">
+      <p class="antetitulo">Cómo trabajo</p>
+      <h2 id="como-trabajo-titulo">De la idea al <span class="resaltado">resultado.</span></h2>
+    </div>
+
+    <ol class="pasos">
+      {
+        pasos.map(({ titulo, texto, Icono }, i) => (
+          <li class="paso">
+            <div class="paso__cabeza">
+              <span class="paso__numero">{String(i + 1).padStart(2, "0")}</span>
+              <Icono class="paso__icono" aria-hidden="true" />
+            </div>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .como-trabajo {
+    padding-block: 32px 64px;
+  }
+
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+  .resaltado {
+    display: inline-block;
+    padding: 0 8px;
+    background: var(--amarillo);
+  }
+
+  .pasos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Línea punteada que une los pasos */
+  .pasos::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: 24px;
+    right: 24px;
+    border-top: 2px dashed var(--negro);
+  }
+
+  .paso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 24px;
+    background: var(--crema);
+    border: var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+  }
+  .paso__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .paso__numero {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--amarillo);
+    border: var(--borde);
+    border-radius: var(--radio-boton);
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .paso__icono {
+    width: 32px;
+    height: 32px;
+  }
+  .paso h3 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .paso p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Tableta: dos columnas */
+  @media (max-width: 920px) {
+    .pasos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pasos::before {
+      display: none;
+    }
+  }
+
+  /* Celular: una columna con línea vertical */
+  @media (max-width: 640px) {
+    .como-trabajo {
+      padding-block: 24px 48px;
+    }
+    .encabezado {
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    .pasos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .pasos::before {
+      display: block;
+      top: 24px;
+      bottom: 24px;
+      left: 44px;
+      right: auto;
+      border-top: 0;
+      border-left: 2px dashed var(--negro);
+    }
+  }
+</style>
