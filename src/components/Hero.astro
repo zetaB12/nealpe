@@ -38,7 +38,7 @@ const whatsapp = "https://wa.me/51942768787";
     </div>
 
     <div class="ventana-zona">
-      <p class="globo">Hola, soy<br /> Deyvi <span aria-hidden="true">👋</span></p>
+      <p class="globo">Hola, soy<br /> Deyvi <span class="mano" aria-hidden="true">👋</span></p>
 
       <div class="ventana">
         <div class="ventana__barra">
@@ -345,6 +345,106 @@ const whatsapp = "https://wa.me/51942768787";
     }
     .ventana__cuerpo {
       padding: 8px;
+    }
+  }
+  /* ---------- Animación de entrada (solo si el sistema no pide reducir movimiento) ----------
+     Todo va "a saltos" con steps() para mantener el aire retro pixel.
+     Orden: se abre la ventana → se pinta el resaltado → clic del cursor → globo → saludo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ventana {
+      animation: ventana-abre 320ms steps(4, jump-start) 120ms both;
+    }
+
+    .resaltado {
+      background: linear-gradient(var(--amarillo), var(--amarillo)) no-repeat;
+      animation: resaltar 480ms steps(8, jump-start) 300ms both;
+    }
+    .cursor {
+      animation: clic 220ms steps(2, jump-start) 820ms both;
+    }
+
+    .globo {
+      transform-origin: 24px 100%;
+      animation: globo-aparece 240ms steps(3, jump-start) 520ms both;
+    }
+    .mano {
+      display: inline-block;
+      transform-origin: 70% 80%;
+      animation: saludar 900ms ease-in-out 800ms both;
+    }
+
+    .destellos i {
+      animation: titilar 5s steps(1, jump-end) 1.2s infinite;
+    }
+    .destellos i:nth-child(2) {
+      animation-delay: 1.35s;
+    }
+    .destellos i:nth-child(3) {
+      animation-delay: 1.5s;
+    }
+  }
+
+  @keyframes ventana-abre {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes resaltar {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
+  }
+  @keyframes clic {
+    0%,
+    100% {
+      transform: rotate(-8deg) scale(1);
+    }
+    50% {
+      transform: rotate(-8deg) scale(0.75);
+    }
+  }
+  @keyframes globo-aparece {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes saludar {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20%,
+    60% {
+      transform: rotate(18deg);
+    }
+    40%,
+    80% {
+      transform: rotate(-8deg);
+    }
+  }
+  /* Apagón breve cada pocos segundos, como un píxel que parpadea */
+  @keyframes titilar {
+    0%,
+    88%,
+    94% {
+      opacity: 1;
+    }
+    90%,
+    96% {
+      opacity: 0;
     }
   }
 </style>
