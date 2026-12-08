@@ -3,6 +3,7 @@ import "@fontsource/pixelify-sans/700.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/700.css";
 import "../styles/global.css";
+import pixelify700 from "@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -10,6 +11,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL("/og.png", Astro.site);
 ---
 
 <!doctype html>
@@ -19,8 +22,26 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonica} />
+    <link rel="preload" href={pixelify700} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#FCF5EE" />
+
+    <!-- Vista previa al compartir (WhatsApp, redes) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="NEAL.PE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NEAL.PE: Ideas digitales que hacen crecer tu negocio." />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <meta name="generator" content={Astro.generator} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>

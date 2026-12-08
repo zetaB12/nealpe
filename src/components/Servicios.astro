@@ -67,7 +67,7 @@ const enlaceWhatsApp = (servicio: string) =>
               <span class="tarjeta__flecha" aria-hidden="true">
                 <Flecha />
               </span>
-              <span class="sr-solo">(consultar por WhatsApp)</span>
+              <span class="sr-solo">(consultar por WhatsApp, se abre en una pestaña nueva)</span>
             </a>
           </li>
         ))
@@ -186,14 +186,6 @@ const enlaceWhatsApp = (servicio: string) =>
     box-shadow: 0 0 0 var(--negro);
   }
 
-  .sr-solo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 
   /* Tableta: dos columnas */
   @media (max-width: 920px) {

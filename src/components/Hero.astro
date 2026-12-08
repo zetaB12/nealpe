@@ -16,7 +16,7 @@ const whatsapp = "https://wa.me/51942768787";
       <p class="antetitulo">Desarrollo digital</p>
 
       <h1 id="hero-titulo">
-        Ideas digitales <span class="destellos" aria-hidden="true"><i></i><i></i><i></i></span>que hacen crecer
+        Ideas digitales <span class="destellos" aria-hidden="true"><i></i><i></i><i></i></span>que hacen crecer{" "}
         <span class="resaltado">tu negocio.<Cursor class="cursor" aria-hidden="true" /></span>
       </h1>
 
@@ -28,6 +28,7 @@ const whatsapp = "https://wa.me/51942768787";
         <a class="boton boton--principal" href={whatsapp} target="_blank" rel="noopener">
           <WhatsApp aria-hidden="true" />
           Contáctame por WhatsApp
+          <span class="sr-solo">(se abre en una pestaña nueva)</span>
         </a>
         <a class="boton" href="#proyectos">
           Ver proyectos
@@ -177,7 +178,7 @@ const whatsapp = "https://wa.me/51942768787";
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #fff;
+    color: var(--crema);
     font-family: var(--fuente-titulo);
     font-weight: 700;
     font-size: 24px;
@@ -264,6 +265,17 @@ const whatsapp = "https://wa.me/51942768787";
     left: 18px;
     border-width: 9px 9px 0 0;
     border-color: var(--crema) transparent transparent transparent;
+  }
+
+  /* Escritorio angosto: botones apilados con el mismo ancho y globo dentro del margen */
+  @media (min-width: 921px) and (max-width: 1080px) {
+    .hero__botones {
+      display: grid;
+      grid-template-columns: max-content;
+    }
+    .globo {
+      right: 0;
+    }
   }
 
   /* Tableta */

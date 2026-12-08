@@ -35,9 +35,9 @@ Results-focused: solutions that serve the business (efficiency, growth, working 
 
 ## Brand Commitments
 
-The brand is fully defined in the project skill `.claude/skills/neal-pe-landing/SKILL.md` and the reference image `public/referencia.png`. That skill is binding: its colors, typography, shape, retro pixel style, section order and copy must not be changed. Requests in chat override the skill; nothing else does.
+The brand is fully defined in the project skill `.claude/skills/neal-pe-landing/SKILL.md` and the reference image `diseno/referencia.png` (kept out of `public/` so it is not published). That skill is binding: its colors, typography, shape, retro pixel style, section order and copy must not be changed. Requests in chat override the skill; nothing else does.
 
-Logo: `public/logo-nealpe.png` (provided). Illustrations (hero, about) not yet delivered: use same-size placeholders.
+Logo: original raster `diseno/logo-neal.png`; site uses the pixel-faithful vector `public/logo.svg` (approved by the user). Illustrations (hero, about) not yet delivered: use same-size placeholders.
 
 ## Evidence on Hand
 

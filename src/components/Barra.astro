@@ -25,7 +25,7 @@ const whatsapp = "https://wa.me/51942768787";
         {
           enlaces.map((enlace, i) => (
             <li>
-              <a href={enlace.href} aria-current={i === 0 ? "true" : undefined}>
+              <a href={enlace.href} aria-current={i === 0 ? "location" : undefined}>
                 {enlace.texto}
               </a>
             </li>
@@ -35,10 +35,15 @@ const whatsapp = "https://wa.me/51942768787";
     </nav>
 
     <div class="acciones">
-      <a class="boton boton--principal whatsapp" href={whatsapp} target="_blank" rel="noopener">
+      <a
+        class="boton boton--principal whatsapp"
+        href={whatsapp}
+        target="_blank"
+        rel="noopener"
+        aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)"
+      >
         <WhatsApp aria-hidden="true" />
         <span class="whatsapp__texto">WhatsApp</span>
-        <span class="sr-solo">Escríbeme por WhatsApp</span>
       </a>
       <button
         class="boton menu-boton"
@@ -55,6 +60,12 @@ const whatsapp = "https://wa.me/51942768787";
 </header>
 
 <script>
+  // Barra fija: cambia de aspecto en cuanto la página se desplaza
+  const barra = document.querySelector<HTMLElement>(".barra");
+  const revisarScroll = () => barra?.classList.toggle("fija", window.scrollY > 8);
+  revisarScroll();
+  window.addEventListener("scroll", revisarScroll, { passive: true });
+
   const boton = document.querySelector<HTMLButtonElement>(".menu-boton");
   const menu = document.getElementById("menu");
 
@@ -73,6 +84,27 @@ const whatsapp = "https://wa.me/51942768787";
   });
 
   menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", cerrar));
+
+  // Marca en el menú la sección que se está viendo
+  const enlacesMenu = [...(menu?.querySelectorAll<HTMLAnchorElement>("a[href^='#']") ?? [])];
+  const marcar = (id: string) => {
+    enlacesMenu.forEach((a) => {
+      if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) marcar(e.target.id);
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  enlacesMenu.forEach((a) => {
+    const seccion = document.getElementById(a.getAttribute("href")!.slice(1));
+    if (seccion) observador.observe(seccion);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && boton?.getAttribute("aria-expanded") === "true") {
       cerrar();
@@ -83,9 +115,19 @@ const whatsapp = "https://wa.me/51942768787";
 
 <style>
   .barra {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 10;
     padding-block: 24px;
+    background: var(--crema);
+    transition:
+      padding-block 200ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+  /* Al bajar: más compacta y con línea inferior para separarla del contenido */
+  .barra.fija {
+    padding-block: 12px;
+    box-shadow: 0 2px 0 var(--negro);
   }
   .barra__fila {
     display: flex;
@@ -158,17 +200,6 @@ const whatsapp = "https://wa.me/51942768787";
     min-height: 44px;
     padding: 8px 16px;
   }
-  .sr-solo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .whatsapp .sr-solo {
-    display: none;
-  }
 
   .menu-boton {
     display: none;
@@ -197,9 +228,6 @@ const whatsapp = "https://wa.me/51942768787";
     }
     .whatsapp__texto {
       display: none;
-    }
-    .whatsapp .sr-solo {
-      display: block;
     }
 
     :global(.js) .menu {
@@ -235,6 +263,9 @@ const whatsapp = "https://wa.me/51942768787";
   @media (max-width: 640px) {
     .barra {
       padding-block: 16px;
+    }
+    .barra.fija {
+      padding-block: 10px;
     }
     .marca {
       font-size: 22px;
