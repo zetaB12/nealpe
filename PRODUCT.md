@@ -1,0 +1,56 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary: businesses already operating that want to automate processes and bring AI tools into their work. They arrive wanting to know whether NEAL.PE can solve a concrete operational problem and how to start a conversation.
+
+Clients so far are in Peru and the United States. Other audiences (local small businesses, founders with an idea) are welcome but not the priority.
+
+## Product Purpose
+
+NEAL.PE is the personal studio site of Deyvi, a developer and digital creator. It presents his services and real work so a prospective client contacts him by WhatsApp. Success is a qualified WhatsApp conversation.
+
+## Positioning
+
+Results-focused: solutions that serve the business (efficiency, growth, working systems), not just attractive websites. Services span the full path: web development, automation and AI, UI/UX design, and digital strategy.
+
+## Operating Context
+
+- Contact happens over WhatsApp: 942 768 787 (https://wa.me/51942768787). This is the single primary action.
+- Instagram: neal.pe (https://www.instagram.com/neal.pe), shown in the contact band.
+- Site language: Spanish only.
+
+## Capabilities and Constraints
+
+- Stack: Astro (existing project, managed with pnpm). One component per section in `src/components`.
+- Built one section at a time, with user approval before moving on; checked on mobile (from 360 px) and desktop.
+- Light and dark mode selector planned; dark-mode colors not yet decided.
+- Undecided, do not invent: work process steps, prices, timelines, support terms, email, FAQ answers.
+
+## Brand Commitments
+
+The brand is fully defined in the project skill `.claude/skills/neal-pe-landing/SKILL.md` and the reference image `public/referencia.png`. That skill is binding: its colors, typography, shape, retro pixel style, section order and copy must not be changed. Requests in chat override the skill; nothing else does.
+
+Logo: `public/logo-nealpe.png` (provided). Illustrations (hero, about) not yet delivered: use same-size placeholders.
+
+## Evidence on Hand
+
+- Confirmed and publishable: +5 years of experience, +20 projects delivered, clients in Peru and the US.
+- Real client projects (confirmed by the user on 2026-12-07):
+  - Rejuvena, aesthetic medicine: web, appointment booking. https://rejuvena.neal.pe
+  - Akari, shawarma in Trujillo: web, menu, WhatsApp ordering. https://akari.neal.pe
+- Automotriz Plus: excluded until it has a link.
+- No testimonials, client logos, metrics, pricing or case-study numbers exist. Do not fabricate them.
+
+## Product Principles
+
+1. One action: every section leads toward a WhatsApp conversation.
+2. Results over decoration: describe what each service does for the business.
+3. Only confirmed facts: a missing datum means omitting the block, not filling it.
+4. Direct and personal: it is Deyvi speaking, not an anonymous agency.

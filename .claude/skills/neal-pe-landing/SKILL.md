@@ -1,0 +1,117 @@
+---
+name: 'neal-pe-landing'
+description: 'Úsala al crear, editar o revisar la landing o cualquier página de la marca NEAL.PE (estilo retro pixel) en Astro.'
+---
+
+# Landing NEAL.PE
+
+## Prioridad
+
+Esta skill y la imagen de referencia mandan sobre cualquier otra skill de diseño. Lo que el usuario pida en el chat manda sobre esta skill. Si el usuario adjunta la imagen de referencia, compárala con cada sección. Las medidas y fuentes son estimaciones tomadas de un boceto de 1024 x 1536 px.
+
+## Reglas de contenido
+
+- Todo en español.
+- Nada de testimonios, cifras, clientes, precios ni enlaces inventados. Si falta un dato, pregunta. Mientras no haya respuesta, omite ese bloque.
+- Datos confirmados por el usuario, se pueden publicar: +5 años de experiencia, +20 proyectos desarrollados, clientes en Perú y EE. UU.
+- WhatsApp: 942 768 787. Enlace: https://wa.me/51942768787
+- Instagram: neal.pe. Enlace: https://www.instagram.com/neal.pe (va en la franja de contacto).
+- Los proyectos de muestra llevan la etiqueta DEMO y nunca se presentan como proyectos reales.
+- Una acción principal: contactar por WhatsApp.
+
+## Colores
+
+| Uso                           | Valor   |
+| ----------------------------- | ------- |
+| Fondo crema                   | #FCF5EE |
+| Texto y bordes                | #000000 |
+| Amarillo principal            | #FEF207 |
+| Amarillo de acento (detalles) | #FFBF00 |
+| Morado barra de ventana       | #7D7AE3 |
+| Lila fondo de ilustración     | #DFD9FD |
+| Tarjeta Desarrollo Web        | #FDD7B0 |
+| Tarjeta Automatización        | #D8CBEB |
+| Tarjeta Diseño                | #CBE2CD |
+| Tarjeta Estrategia            | #ABC2F5 |
+| Demo Rejuvena                 | #EDB595 |
+| Demo Akari                    | #2D5496 |
+| Demo Automotriz               | #2D2C52 |
+| Franja de contacto            | #35335D |
+
+El amarillo no se usa como color de letra sobre crema porque se lee mal. Resalta con fondo amarillo y texto negro. Sobre morado oscuro sí puede ir texto amarillo.
+
+## Tipografía
+
+- Títulos: Pixelify Sans 700.
+- Textos, menú y botones: Manrope 500 y 700.
+
+| Elemento                                    | Escritorio               | Celular |
+| ------------------------------------------- | ------------------------ | ------- |
+| Título principal                            | 48 px, interlineado 1.15 | 36 px   |
+| Título de sección                           | 36 px                    | 30 px   |
+| Título de tarjeta                           | 20 px                    | 20 px   |
+| Párrafo                                     | 18 px                    | 16 px   |
+| Texto de tarjeta                            | 16 px                    | 16 px   |
+| Menú y botones                              | 16 px, 700               | 16 px   |
+| Antetítulo en mayúsculas con barra amarilla | 14 px, 700               | 14 px   |
+
+## Forma
+
+- Ancho máximo 1100 px, margen lateral 24 px (16 px en celular).
+- Espacios: 8, 16, 24, 32, 48, 64 px.
+- Bordes negros de 2 px (3 px en la ventana del hero).
+- Sombra dura sin difuminado: 4px 4px 0 en botones y tarjetas, 8px 8px 0 en la ventana.
+- Radio 8 px en botones y 12 px en tarjetas, con esquinas de aspecto pixelado.
+- Iconos Phosphor.
+
+## Botones
+
+- Principal: fondo amarillo, texto negro, borde y sombra, icono a un lado.
+- Secundario: fondo crema, mismo borde y sombra.
+- Al pasar el cursor sube 2 px. Al presionar baja y pierde la sombra. Foco visible con teclado.
+- Menú y filtros: grupo de botones pegados; el activo va en amarillo.
+
+## Secciones en orden
+
+1. Barra: logo NEAL.PE, menú (Inicio, Servicios, Proyectos, Sobre mí, Contacto), selector claro y oscuro, acceso a WhatsApp.
+2. Hero: antetítulo DESARROLLO DIGITAL. Título "Ideas digitales que hacen crecer tu negocio." con "tu negocio." resaltado e icono de cursor. Texto "Diseño, desarrollo y tecnología para convertir tus ideas en productos reales, útiles y con impacto." Botones "Contáctame por WhatsApp" y "Ver proyectos". A la derecha, ventana retro "neal.pe" con ilustración y globo "Hola, soy Deyvi 👋".
+3. Servicios: título "Soluciones digitales de principio a fin." y texto "Te ayudo a crear, automatizar y potenciar tu negocio con tecnología." Cuatro tarjetas con icono y flecha:
+   - Desarrollo Web: Páginas y sistemas a medida, rápidos y seguros.
+   - Automatización e IA: Procesos más eficientes con herramientas de inteligencia artificial.
+   - Diseño Digital (UI/UX): Interfaces modernas, claras y enfocadas en resultados.
+   - Estrategia Digital: Ideas, tecnología y datos para hacer crecer tu negocio.
+4. Proyectos: título "Trabajos destacados". Tarjetas DEMO:
+   - 01 Rejuvena, medicina estética: Web, Reserva de citas. https://rejuvena.neal.pe
+   - 02 Akari, shawarma en Trujillo: Web, Carta, Pedidos por WhatsApp. https://akari.neal.pe
+     Automotriz Plus queda fuera hasta que tenga enlace.
+     Filtros solo para categorías que tengan proyectos.
+5. Cómo trabajo: pasos confirmados por el usuario.
+6. Sobre mí: ilustración, "Hola, soy Deyvi 👋" y "Desarrollador, creador digital y apasionado por la tecnología. Ayudo a negocios a materializar sus ideas con soluciones digitales reales." Lista de datos confirmados.
+7. Preguntas frecuentes: solo con respuestas del usuario.
+8. Franja de contacto: logo, "¿Tienes una idea o proyecto?", "Hablemos y hagámoslo realidad." y botón "Contáctame por WhatsApp".
+
+## Imágenes
+
+El usuario tiene el logo original; pídelo. No tiene las ilustraciones: usa un espacio reservado del mismo tamaño hasta que las entregue. No recortes el boceto para producción.
+
+- public/logo.svg: logo.
+- public/hero.png: ilustración pensativa con reloj, proporción 3:2, mínimo 1200 px de ancho.
+- public/sobre-mi.png: ilustración de perfil, fondo transparente.
+- Portadas de demos y adornos pixel (destellos, cursor, auto, plato).
+  Toda imagen lleva texto alternativo.
+
+## Celular
+
+- Diseña desde 360 px, sin desplazamiento horizontal.
+- Menú desplegable con botón; no ocultes los enlaces sin reemplazo.
+- Hero en una columna: texto, botones, ventana. El globo no tapa la cara.
+- Servicios y proyectos en una columna (dos en tableta).
+- Botones y filtros con al menos 44 px de alto; botones principales a todo el ancho.
+
+## Forma de trabajo
+
+Astro, un componente por sección en src/components. Construye una sección por vez y espera aprobación. Revisa en celular y escritorio antes de entregar.
+
+## Datos pendientes de preguntar
+
+Si Akari y Rejuvena son clientes reales o demos; pasos de trabajo; precios, plazos y soporte; correo; colores del modo oscuro; archivo del logo e ilustraciones.
