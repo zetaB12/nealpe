@@ -1,0 +1,186 @@
+---
+import WhatsApp from "@phosphor-icons/core/bold/whatsapp-logo-bold.svg";
+import Instagram from "@phosphor-icons/core/bold/instagram-logo-bold.svg";
+import Arriba from "@phosphor-icons/core/bold/arrow-up-bold.svg";
+
+const enlaces = [
+  { texto: "Inicio", href: "#inicio" },
+  { texto: "Servicios", href: "#servicios" },
+  { texto: "Proyectos", href: "#proyectos" },
+  { texto: "Sobre mí", href: "#sobre-mi" },
+  { texto: "Contacto", href: "#contacto" },
+];
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__columnas">
+      <div class="pie__marca">
+        <a class="marca" href="#inicio" aria-label="NEAL.PE, ir al inicio">
+          <img src="/logo.svg" alt="" width="47" height="37" />
+          <span>NEAL.PE</span>
+        </a>
+        <p>
+          Diseño, desarrollo y tecnología para convertir tus ideas en productos reales, útiles y con
+          impacto.
+        </p>
+      </div>
+
+      <nav aria-labelledby="pie-nav">
+        <h2 class="antetitulo" id="pie-nav">Navegación</h2>
+        <ul class="lista">
+          {
+            enlaces.map((enlace) => (
+              <li>
+                <a href={enlace.href}>{enlace.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="antetitulo">Contacto</h2>
+        <ul class="lista">
+          <li>
+            <a href="https://wa.me/51942768787" target="_blank" rel="noopener">
+              <WhatsApp aria-hidden="true" />
+              942 768 787
+              <span class="sr-solo">en WhatsApp (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/neal.pe" target="_blank" rel="noopener">
+              <Instagram aria-hidden="true" />
+              @neal.pe
+              <span class="sr-solo">en Instagram (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pie__final">
+      <p>© {anio} NEAL.PE. Todos los derechos reservados.</p>
+      <a class="boton arriba" href="#inicio">
+        <Arriba aria-hidden="true" />
+        Volver arriba
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    border-top: var(--borde);
+    padding-block: 48px 32px;
+  }
+
+  .pie__columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding-bottom: 32px;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .marca img {
+    width: 42px;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .pie__marca p {
+    max-width: 36ch;
+    margin: 16px 0 0;
+  }
+
+  .antetitulo {
+    margin-bottom: 16px;
+  }
+  .lista {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lista svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* Subrayado amarillo al pasar el cursor, como el resaltado de la marca */
+  @media (hover: hover) {
+    .lista a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--amarillo-acento);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .pie__final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 2px dashed var(--negro);
+  }
+  .pie__final p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .arriba {
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+
+  @media (max-width: 920px) {
+    .pie__columnas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .pie__marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pie {
+      padding-block: 40px 24px;
+    }
+    .marca {
+      font-size: 22px;
+    }
+    .marca img {
+      width: 36px;
+    }
+    .pie__columnas {
+      gap: 24px;
+    }
+    .pie__final {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      text-align: center;
+    }
+  }
+</style>

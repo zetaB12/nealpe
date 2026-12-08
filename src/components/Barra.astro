@@ -120,13 +120,11 @@ const whatsapp = "https://wa.me/51942768787";
     z-index: 10;
     padding-block: 24px;
     background: var(--crema);
-    transition:
-      padding-block 200ms ease-out,
-      box-shadow 200ms ease-out;
+    transition: box-shadow 200ms ease-out;
   }
-  /* Al bajar: más compacta y con línea inferior para separarla del contenido */
+  /* Al bajar: línea inferior para separarla del contenido.
+     La altura no cambia: si cambiara, movería la página y la barra parpadearía. */
   .barra.fija {
-    padding-block: 12px;
     box-shadow: 0 2px 0 var(--negro);
   }
   .barra__fila {
@@ -263,9 +261,6 @@ const whatsapp = "https://wa.me/51942768787";
   @media (max-width: 640px) {
     .barra {
       padding-block: 16px;
-    }
-    .barra.fija {
-      padding-block: 10px;
     }
     .marca {
       font-size: 22px;

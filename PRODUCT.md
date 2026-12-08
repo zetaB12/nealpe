@@ -25,6 +25,7 @@ Results-focused: solutions that serve the business (efficiency, growth, working 
 - Contact happens over WhatsApp: 942 768 787 (https://wa.me/51942768787). This is the single primary action.
 - Instagram: neal.pe (https://www.instagram.com/neal.pe), shown in the contact band.
 - Site language: Spanish only.
+- Footer (`src/components/Pie.astro`, added 2026-12-08): logo with the hero line, the menu links, WhatsApp and Instagram, copyright with the current year and a "Volver arriba" button. It repeats only confirmed data; add email or address there only once the user provides them.
 
 ## Capabilities and Constraints
 
