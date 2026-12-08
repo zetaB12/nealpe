@@ -1,0 +1,170 @@
+:root {
+  --crema: #fcf5ee;
+  --negro: #000000;
+  --amarillo: #fef207;
+  --amarillo-acento: #ffbf00;
+  --morado-ventana: #7d7ae3;
+  --lila: #dfd9fd;
+
+  --fuente-titulo: "Pixelify Sans", system-ui, sans-serif;
+  --fuente-texto: "Manrope", system-ui, sans-serif;
+
+  --ancho: 1100px;
+  --margen: 24px;
+  --borde: 2px solid var(--negro);
+  --sombra: 4px 4px 0 var(--negro);
+  --radio-boton: 8px;
+  --radio-tarjeta: 12px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --margen: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--negro);
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  /* Pixelify une "fi" en un glifo que se lee como "A" */
+  font-variant-ligatures: none;
+}
+
+p {
+  margin: 0;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.saltar {
+  position: absolute;
+  left: var(--margen);
+  top: -100px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--amarillo);
+  border: var(--borde);
+  border-radius: var(--radio-boton);
+  font-weight: 700;
+}
+.saltar:focus {
+  top: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--negro);
+  outline-offset: 3px;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: var(--borde);
+  border-radius: var(--radio-boton);
+  box-shadow: var(--sombra);
+  background: var(--crema);
+  color: var(--negro);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+.boton svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.boton--principal {
+  background: var(--amarillo);
+}
+@media (hover: hover) {
+  .boton:hover {
+    transform: translate(0, -2px);
+    box-shadow: 4px 6px 0 var(--negro);
+  }
+}
+.boton:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--negro);
+}
+
+/* Antetítulo con barra amarilla */
+.antetitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.antetitulo::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  background: var(--amarillo-acento);
+  transform: skewX(-20deg);
+}

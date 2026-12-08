@@ -1,0 +1,235 @@
+---
+import Codigo from "@phosphor-icons/core/bold/code-bold.svg";
+import Capas from "@phosphor-icons/core/bold/stack-bold.svg";
+import Monitor from "@phosphor-icons/core/bold/monitor-bold.svg";
+import Barras from "@phosphor-icons/core/bold/chart-bar-bold.svg";
+import Flecha from "@phosphor-icons/core/bold/arrow-up-right-bold.svg";
+
+const servicios = [
+  {
+    titulo: "Desarrollo Web",
+    texto: "Páginas y sistemas a medida, rápidos y seguros.",
+    color: "#FDD7B0",
+    Icono: Codigo,
+  },
+  {
+    titulo: "Automatización e IA",
+    texto: "Procesos más eficientes con herramientas de inteligencia artificial.",
+    color: "#D8CBEB",
+    Icono: Capas,
+  },
+  {
+    titulo: "Diseño Digital (UI/UX)",
+    texto: "Interfaces modernas, claras y enfocadas en resultados.",
+    color: "#CBE2CD",
+    Icono: Monitor,
+  },
+  {
+    titulo: "Estrategia Digital",
+    texto: "Ideas, tecnología y datos para hacer crecer tu negocio.",
+    color: "#ABC2F5",
+    Icono: Barras,
+  },
+];
+
+const enlaceWhatsApp = (servicio: string) =>
+  `https://wa.me/51942768787?text=${encodeURIComponent(`Hola Deyvi, me interesa ${servicio}.`)}`;
+---
+
+<section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado__titulo">
+        <p class="antetitulo">Mis servicios</p>
+        <h2 id="servicios-titulo">
+          Soluciones digitales de <span class="resaltado">principio a fin.</span>
+        </h2>
+      </div>
+      <p class="encabezado__texto">
+        Te ayudo a crear, automatizar y potenciar tu negocio con tecnología.
+      </p>
+    </div>
+
+    <ul class="tarjetas">
+      {
+        servicios.map(({ titulo, texto, color, Icono }) => (
+          <li>
+            <a
+              class="tarjeta"
+              href={enlaceWhatsApp(titulo)}
+              target="_blank"
+              rel="noopener"
+              style={`--fondo: ${color}`}
+            >
+              <Icono class="tarjeta__icono" aria-hidden="true" />
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+              <span class="tarjeta__flecha" aria-hidden="true">
+                <Flecha />
+              </span>
+              <span class="sr-solo">(consultar por WhatsApp)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .servicios {
+    padding-block: 32px 64px;
+  }
+
+  .encabezado {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 32px 48px;
+    margin-bottom: 48px;
+  }
+  .encabezado__titulo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    font-size: 36px;
+    line-height: 1.15;
+    max-width: 18ch;
+  }
+  .resaltado {
+    display: inline-block;
+    padding: 0 8px;
+    background: var(--amarillo);
+  }
+  .encabezado__texto {
+    padding-left: 48px;
+    border-left: var(--borde);
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 32ch;
+  }
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tarjetas li {
+    display: flex;
+  }
+
+  .tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-height: 220px;
+    padding: 24px 24px 56px;
+    background: var(--fondo);
+    border: var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+    text-decoration: none;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out;
+  }
+  .tarjeta__icono {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+  .tarjeta h3 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .tarjeta p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .tarjeta__flecha {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    transition:
+      background-color 120ms ease-out,
+      transform 120ms ease-out;
+    border-radius: 6px;
+  }
+  .tarjeta__flecha svg {
+    width: 20px;
+    height: 20px;
+  }
+  @media (hover: hover) {
+    .tarjeta:hover {
+      transform: translate(0, -2px);
+      box-shadow: 4px 6px 0 var(--negro);
+    }
+    .tarjeta:hover .tarjeta__flecha {
+      background: var(--crema);
+      outline: 2px solid var(--negro);
+      transform: translate(2px, -2px);
+    }
+  }
+  .tarjeta:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--negro);
+  }
+
+  .sr-solo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Tableta: dos columnas */
+  @media (max-width: 920px) {
+    .encabezado {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .encabezado__texto {
+      padding-left: 16px;
+    }
+    .tarjetas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Celular: una columna */
+  @media (max-width: 640px) {
+    .servicios {
+      padding-block: 24px 48px;
+    }
+    .encabezado {
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    .encabezado__texto {
+      font-size: 16px;
+    }
+    .tarjetas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .tarjeta {
+      min-height: 0;
+    }
+  }
+</style>

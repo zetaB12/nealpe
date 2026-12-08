@@ -1,0 +1,162 @@
+---
+import WhatsApp from "@phosphor-icons/core/bold/whatsapp-logo-bold.svg";
+import Instagram from "@phosphor-icons/core/bold/instagram-logo-bold.svg";
+import Flecha from "@phosphor-icons/core/bold/arrow-right-bold.svg";
+---
+
+<section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contenedor">
+    <div class="franja">
+      <div class="marca">
+        <img src="/logo.svg" alt="" width="47" height="37" />
+        <span>NEAL.PE</span>
+      </div>
+
+      <div class="texto">
+        <h2 id="contacto-titulo">¿Tienes una idea o proyecto?</h2>
+        <p>Hablemos y hagámoslo realidad.</p>
+      </div>
+
+      <div class="acciones">
+        <a class="boton boton--principal" href="https://wa.me/51942768787" target="_blank" rel="noopener">
+          <WhatsApp aria-hidden="true" />
+          Contáctame por WhatsApp
+          <Flecha class="flecha" aria-hidden="true" />
+        </a>
+        <a class="instagram" href="https://www.instagram.com/neal.pe" target="_blank" rel="noopener">
+          <Instagram aria-hidden="true" />
+          @neal.pe
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    padding-block: 32px 64px;
+  }
+
+  .franja {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 40px;
+    background: #35335d;
+    color: var(--crema);
+    border: var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: 8px 8px 0 var(--negro);
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 32px;
+    border-right: 2px solid rgb(252 245 238 / 0.35);
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .marca img {
+    width: 44px;
+    height: auto;
+  }
+
+  .texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  h2 {
+    font-family: var(--fuente-texto);
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .texto p {
+    font-size: 18px;
+    color: var(--amarillo);
+  }
+
+  .acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgb(252 245 238 / 0.4);
+    text-underline-offset: 4px;
+  }
+  .instagram svg {
+    width: 20px;
+    height: 20px;
+  }
+  @media (hover: hover) {
+    .instagram:hover {
+      color: var(--amarillo);
+      text-decoration-color: currentColor;
+    }
+  }
+  .franja :focus-visible {
+    outline-color: var(--amarillo);
+  }
+
+  @media (max-width: 920px) {
+    .franja {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: 24px;
+      padding: 32px;
+    }
+    .marca {
+      padding-right: 0;
+      border-right: 0;
+    }
+    .acciones {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contacto {
+      padding-block: 24px 48px;
+    }
+    .franja {
+      padding: 24px 20px;
+      box-shadow: 4px 4px 0 var(--negro);
+    }
+    .marca {
+      font-size: 22px;
+    }
+    .marca img {
+      width: 36px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    .texto p {
+      font-size: 16px;
+    }
+    .acciones,
+    .acciones .boton {
+      width: 100%;
+    }
+    .acciones {
+      align-items: center;
+    }
+    .flecha {
+      display: none;
+    }
+  }
+</style>

@@ -1,16 +1,25 @@
 ---
+import Base from "../layouts/Base.astro";
+import Barra from "../components/Barra.astro";
+import Hero from "../components/Hero.astro";
+import Servicios from "../components/Servicios.astro";
+import Proyectos from "../components/Proyectos.astro";
+import SobreMi from "../components/SobreMi.astro";
+import Preguntas from "../components/Preguntas.astro";
+import Contacto from "../components/Contacto.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="NEAL.PE · Desarrollo digital"
+  description="Diseño, desarrollo y tecnología para convertir tus ideas en productos reales, útiles y con impacto."
+>
+  <Barra />
+  <main id="contenido">
+    <Hero />
+    <Servicios />
+    <Proyectos />
+    <SobreMi />
+    <Preguntas />
+    <Contacto />
+  </main>
+</Base>

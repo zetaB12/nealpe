@@ -1,0 +1,251 @@
+---
+import Destello from "@phosphor-icons/core/bold/sparkle-bold.svg";
+import Plato from "@phosphor-icons/core/bold/bowl-steam-bold.svg";
+import Flecha from "@phosphor-icons/core/bold/arrow-up-right-bold.svg";
+
+const proyectos = [
+  {
+    numero: "01",
+    nombre: "Rejuvena",
+    rubro: "Medicina estética",
+    etiquetas: ["Web", "Reserva de citas"],
+    url: "https://rejuvena.neal.pe",
+    fondo: "#EDB595",
+    texto: "#000000",
+    Icono: Destello,
+  },
+  {
+    numero: "02",
+    nombre: "Akari",
+    rubro: "Shawarma en Trujillo",
+    etiquetas: ["Web", "Carta", "Pedidos por WhatsApp"],
+    url: "https://akari.neal.pe",
+    fondo: "#2D5496",
+    texto: "#FFFFFF",
+    Icono: Plato,
+  },
+];
+---
+
+<section class="proyectos" id="proyectos" aria-labelledby="proyectos-titulo">
+  <div class="contenedor">
+    <div class="encabezado">
+      <p class="antetitulo">Portafolio</p>
+      <h2 id="proyectos-titulo">Trabajos <span class="resaltado">destacados.</span></h2>
+      <p class="encabezado__texto">Proyectos reales, ideas con impacto.</p>
+    </div>
+
+    <ul class="tarjetas">
+      {
+        proyectos.map(({ numero, nombre, rubro, etiquetas, url, fondo, texto, Icono }) => (
+          <li>
+            <a
+              class="proyecto"
+              href={url}
+              target="_blank"
+              rel="noopener"
+              style={`--fondo: ${fondo}; --texto: ${texto}`}
+            >
+              <div class="proyecto__portada">
+                <div>
+                  <p class="proyecto__nombre">{nombre}</p>
+                  <p class="proyecto__rubro">{rubro}</p>
+                </div>
+                <Icono class="proyecto__icono" aria-hidden="true" />
+              </div>
+              <div class="proyecto__pie">
+                <div>
+                  <h3>
+                    {numero} / {nombre}
+                  </h3>
+                  <p class="proyecto__etiquetas">{etiquetas.join(" · ")}</p>
+                </div>
+                <span class="proyecto__flecha" aria-hidden="true">
+                  <Flecha />
+                </span>
+              </div>
+              <span class="sr-solo">(abre {url.replace("https://", "")} en una pestaña nueva)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proyectos {
+    padding-block: 32px 64px;
+  }
+
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+  .resaltado {
+    display: inline-block;
+    padding: 0 8px;
+    background: var(--amarillo);
+  }
+  .encabezado__texto {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tarjetas li {
+    display: flex;
+  }
+
+  .proyecto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--crema);
+    border: var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out;
+  }
+
+  .proyecto__portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 180px;
+    padding: 32px;
+    background: var(--fondo);
+    color: var(--texto);
+    border-bottom: var(--borde);
+  }
+  .proyecto__nombre {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-ligatures: none;
+  }
+  .proyecto__rubro {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .proyecto__icono {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+  }
+
+  .proyecto__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px 20px;
+  }
+  .proyecto h3 {
+    font-family: var(--fuente-texto);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .proyecto__etiquetas {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+  .proyecto__flecha {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    transition:
+      background-color 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  .proyecto__flecha svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (hover: hover) {
+    .proyecto:hover {
+      transform: translate(0, -2px);
+      box-shadow: 4px 6px 0 var(--negro);
+    }
+    .proyecto:hover .proyecto__flecha {
+      background: var(--amarillo);
+      outline: 2px solid var(--negro);
+      transform: translate(2px, -2px);
+    }
+  }
+  .proyecto:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--negro);
+  }
+
+  .sr-solo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Celular: una columna */
+  @media (max-width: 640px) {
+    .proyectos {
+      padding-block: 24px 48px;
+    }
+    .encabezado {
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    .encabezado__texto {
+      font-size: 16px;
+    }
+    .tarjetas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .proyecto__portada {
+      min-height: 140px;
+      padding: 24px;
+    }
+    .proyecto__nombre {
+      font-size: 32px;
+    }
+    .proyecto__icono {
+      width: 56px;
+      height: 56px;
+    }
+    .proyecto__pie {
+      padding: 16px;
+    }
+  }
+</style>

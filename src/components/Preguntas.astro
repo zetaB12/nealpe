@@ -1,0 +1,164 @@
+---
+import Mas from "@phosphor-icons/core/bold/plus-bold.svg";
+
+// RELLENO: preguntas y respuestas provisionales. Reemplázalas por las tuyas antes de publicar.
+const preguntas = [
+  {
+    pregunta: "¿Cómo empezamos a trabajar?",
+    respuesta:
+      "Escríbeme por WhatsApp y cuéntame tu idea o el problema que quieres resolver en tu negocio. Conversamos y te propongo una solución.",
+  },
+  {
+    pregunta: "¿Cuánto cuesta un proyecto?",
+    respuesta:
+      "Depende del alcance. Después de conocer lo que necesitas, te envío una propuesta con el detalle.",
+  },
+  {
+    pregunta: "¿Cuánto tiempo toma?",
+    respuesta: "Depende del tamaño del proyecto. Definimos los plazos juntos antes de empezar.",
+  },
+  {
+    pregunta: "¿Trabajas con negocios fuera de Perú?",
+    respuesta: "Sí. Tengo clientes en Perú y EE. UU., y trabajamos a distancia.",
+  },
+  {
+    pregunta: "¿Qué pasa después de la entrega?",
+    respuesta: "Lo conversamos según lo que necesite tu proyecto.",
+  },
+];
+---
+
+<section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+  <div class="contenedor preguntas__rejilla">
+    <div class="encabezado">
+      <p class="antetitulo">Preguntas frecuentes</p>
+      <h2 id="preguntas-titulo">¿Tienes <span class="resaltado">dudas?</span></h2>
+    </div>
+
+    <div class="lista">
+      {
+        preguntas.map(({ pregunta, respuesta }, i) => (
+          <details class="item" open={i === 0}>
+            <summary>
+              <span>{pregunta}</span>
+              <span class="item__icono" aria-hidden="true">
+                <Mas />
+              </span>
+            </summary>
+            <p>{respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .preguntas {
+    padding-block: 32px 64px;
+  }
+  .preguntas__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+  .resaltado {
+    display: inline-block;
+    padding: 0 8px;
+    background: var(--amarillo);
+  }
+
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .item {
+    background: var(--crema);
+    border: var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+  }
+  .item[open] {
+    background: #fff;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 16px 12px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radio-tarjeta);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline-offset: -5px;
+  }
+  .item__icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: var(--amarillo);
+    border: var(--borde);
+    border-radius: 6px;
+  }
+  .item__icono svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 150ms ease-out;
+  }
+  .item[open] .item__icono svg {
+    transform: rotate(45deg);
+  }
+  .item p {
+    padding: 0 20px 20px;
+    max-width: 60ch;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 920px) {
+    .preguntas__rejilla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .preguntas {
+      padding-block: 24px 48px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    summary {
+      font-size: 16px;
+      padding-left: 16px;
+    }
+    .item p {
+      padding: 0 16px 16px;
+    }
+  }
+</style>

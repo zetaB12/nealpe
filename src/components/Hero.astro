@@ -1,0 +1,338 @@
+---
+import WhatsApp from "@phosphor-icons/core/bold/whatsapp-logo-bold.svg";
+import Flecha from "@phosphor-icons/core/bold/arrow-right-bold.svg";
+import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
+import Codigo from "@phosphor-icons/core/bold/code-bold.svg";
+import Minimizar from "@phosphor-icons/core/bold/minus-bold.svg";
+import Maximizar from "@phosphor-icons/core/bold/square-bold.svg";
+import Cerrar from "@phosphor-icons/core/bold/x-bold.svg";
+
+const whatsapp = "https://wa.me/51942768787";
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <div class="contenedor hero__rejilla">
+    <div class="hero__texto">
+      <p class="antetitulo">Desarrollo digital</p>
+
+      <h1 id="hero-titulo">
+        Ideas digitales <span class="destellos" aria-hidden="true"><i></i><i></i><i></i></span>que hacen crecer
+        <span class="resaltado">tu negocio.<Cursor class="cursor" aria-hidden="true" /></span>
+      </h1>
+
+      <p class="bajada">
+        Diseño, desarrollo y tecnología para convertir tus ideas en productos reales, útiles y con impacto.
+      </p>
+
+      <div class="hero__botones">
+        <a class="boton boton--principal" href={whatsapp} target="_blank" rel="noopener">
+          <WhatsApp aria-hidden="true" />
+          Contáctame por WhatsApp
+        </a>
+        <a class="boton" href="#proyectos">
+          Ver proyectos
+          <Flecha aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="ventana-zona">
+      <p class="globo">Hola, soy<br /> Deyvi <span aria-hidden="true">👋</span></p>
+
+      <div class="ventana">
+        <div class="ventana__barra">
+          <span class="ventana__titulo">
+            <Codigo aria-hidden="true" />
+            neal.pe
+          </span>
+          <span class="ventana__controles" aria-hidden="true">
+            <span><Minimizar /></span>
+            <span><Maximizar /></span>
+            <span><Cerrar /></span>
+          </span>
+        </div>
+        <div class="ventana__cuerpo">
+          <!-- Reemplazar por <img src="/hero.png" alt="Ilustración de Deyvi pensando, con la mano en el mentón" width="1200" height="800"> cuando llegue la ilustración -->
+          <div class="reservado" role="img" aria-label="Espacio reservado para la ilustración de Deyvi">
+            <span>Ilustración pendiente · 3:2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 40px 64px;
+  }
+  .hero__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h1 {
+    position: relative;
+    font-size: 48px;
+    line-height: 1.15;
+    max-width: 16.5ch;
+  }
+  .resaltado {
+    position: relative;
+    display: inline-block;
+    margin-top: 4px;
+    padding: 0 10px;
+    margin-left: -10px;
+    background: var(--amarillo);
+    white-space: nowrap;
+  }
+  .cursor {
+    position: absolute;
+    right: -26px;
+    bottom: -16px;
+    width: 30px;
+    height: 30px;
+    color: var(--negro);
+    filter: drop-shadow(2px 0 0 var(--crema)) drop-shadow(-2px 0 0 var(--crema))
+      drop-shadow(0 2px 0 var(--crema)) drop-shadow(0 -2px 0 var(--crema));
+    transform: rotate(-8deg);
+  }
+
+  /* Destellos decorativos, como en la referencia */
+  .destellos {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    top: -14px;
+    width: 40px;
+    height: 44px;
+    margin-left: 4px;
+  }
+  .destellos i {
+    position: absolute;
+    display: block;
+    width: 6px;
+    height: 16px;
+    background: var(--amarillo-acento);
+  }
+  .destellos i:nth-child(1) {
+    left: 0;
+    top: 0;
+    transform: rotate(15deg);
+  }
+  .destellos i:nth-child(2) {
+    left: 18px;
+    top: 8px;
+    transform: rotate(55deg);
+  }
+  .destellos i:nth-child(3) {
+    left: 22px;
+    top: 28px;
+    transform: rotate(90deg);
+  }
+
+  .bajada {
+    max-width: 40ch;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .hero__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  /* Ventana retro */
+  .ventana-zona {
+    position: relative;
+    padding-right: 8px;
+  }
+  .ventana {
+    background: var(--crema);
+    border: 3px solid var(--negro);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: 8px 8px 0 var(--negro);
+    overflow: hidden;
+  }
+  .ventana__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--morado-ventana);
+    border-bottom: 3px solid var(--negro);
+  }
+  .ventana__titulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .ventana__titulo svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ventana__controles {
+    display: flex;
+    gap: 6px;
+  }
+  .ventana__controles span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: var(--crema);
+    border: 2px solid var(--negro);
+    border-radius: 3px;
+  }
+  .ventana__controles svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ventana__cuerpo {
+    padding: 12px;
+  }
+
+  .reservado {
+    display: grid;
+    place-items: end start;
+    aspect-ratio: 3 / 2;
+    padding: 12px;
+    background-color: var(--lila);
+    background-image: linear-gradient(rgb(125 122 227 / 0.18) 2px, transparent 2px),
+      linear-gradient(90deg, rgb(125 122 227 / 0.18) 2px, transparent 2px);
+    background-size: 24px 24px;
+    border: 2px solid var(--negro);
+    border-radius: 6px;
+  }
+  .reservado span {
+    padding: 4px 8px;
+    background: var(--crema);
+    border: 2px solid var(--negro);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .globo {
+    position: absolute;
+    z-index: 2;
+    top: 76px;
+    right: -16px;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--crema);
+    border: 2px solid var(--negro);
+    border-radius: var(--radio-boton);
+    box-shadow: var(--sombra);
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  /* Cola del globo, apuntando hacia abajo a la izquierda */
+  .globo::before,
+  .globo::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    border-style: solid;
+  }
+  .globo::before {
+    bottom: -14px;
+    border-width: 14px 14px 0 0;
+    border-color: var(--negro) transparent transparent transparent;
+  }
+  .globo::after {
+    bottom: -9px;
+    left: 18px;
+    border-width: 9px 9px 0 0;
+    border-color: var(--crema) transparent transparent transparent;
+  }
+
+  /* Tableta */
+  @media (max-width: 920px) {
+    .hero__rejilla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .ventana-zona {
+      max-width: 560px;
+      width: 100%;
+    }
+  }
+
+  /* Celular */
+  @media (max-width: 640px) {
+    .hero {
+      padding-block: 24px 48px;
+    }
+    h1 {
+      font-size: 36px;
+    }
+    .resaltado {
+      padding: 0 6px;
+      margin-left: -6px;
+    }
+    .cursor {
+      right: -20px;
+      bottom: -14px;
+      width: 24px;
+      height: 24px;
+    }
+    .destellos {
+      display: none;
+    }
+    .bajada {
+      font-size: 16px;
+    }
+    .hero__botones {
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .hero__botones .boton {
+      width: 100%;
+    }
+
+    /* El globo sale encima de la ventana para no tapar la ilustración */
+    .ventana-zona {
+      padding-top: 72px;
+      padding-right: 0;
+    }
+    .globo {
+      top: 0;
+      right: 8px;
+      font-size: 18px;
+      padding: 10px 14px;
+    }
+    .globo br {
+      display: none;
+    }
+    .ventana__titulo {
+      font-size: 20px;
+    }
+    .ventana__barra {
+      padding: 8px 10px;
+    }
+    .ventana__cuerpo {
+      padding: 8px;
+    }
+  }
+</style>
