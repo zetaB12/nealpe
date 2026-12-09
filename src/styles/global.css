@@ -203,3 +203,8 @@ p {
     transform: translateY(0);
   }
 }
+
+/* Mientras se ve la pantalla de carga, el hero espera: su animación arranca cuando ella se retira */
+.cargando :is(.ventana, .resaltado, .cursor, .globo, .mano, .destellos i) {
+  animation-play-state: paused !important;
+}

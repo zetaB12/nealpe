@@ -90,6 +90,7 @@ El amarillo no se usa como color de letra sobre crema porque se lee mal. Resalta
 7. Preguntas frecuentes: solo con respuestas del usuario.
 8. Franja de contacto: logo, "¿Tienes una idea o proyecto?", "Hablemos y hagámoslo realidad." y botón "Contáctame por WhatsApp".
 9. Pie de página (componente Pie.astro): fondo crema con borde superior negro de 2 px. Tres columnas: logo NEAL.PE con el texto del hero; "Navegación" con los mismos enlaces del menú; "Contacto" con WhatsApp 942 768 787 e Instagram @neal.pe. Los títulos de columna usan el antetítulo con barra amarilla. Abajo, separada por una línea discontinua: "© año NEAL.PE. Todos los derechos reservados." (año automático) y botón secundario "Volver arriba" con flecha. En tableta, logo arriba y dos columnas; en celular, el botón va a todo el ancho sobre el copyright. Sin datos nuevos: ni correo, ni dirección, ni redes no confirmadas.
+10. Pantalla de carga (Carga.astro): ventana retro "neal.pe" con el símbolo N del logo, barra de 14 bloques amarillos y texto "Cargando…". Los bloques nacen en la diagonal del logo y la diagonal se consume; al final quedan solo las piezas de los lados. Dura ~1,2 s, sale una vez por visita (sessionStorage; con ?carga en la dirección se fuerza), no se muestra con movimiento reducido y se cierra con cortina por el centro.
 
 ## Imágenes
 

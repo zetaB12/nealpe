@@ -43,7 +43,26 @@ const imagen = new URL("/og.png", Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="generator" content={Astro.generator} />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("js");
+        // Pantalla de carga: solo la primera vez por visita, y no si se pide reducir movimiento.
+        // Con ?carga en la dirección se fuerza para poder verla otra vez.
+        try {
+          var forzar = location.search.indexOf("carga") !== -1;
+          var reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reducir && (forzar || !sessionStorage.getItem("carga"))) {
+            sessionStorage.setItem("carga", "1");
+            h.classList.add("cargando");
+            // Salvavidas: si el script de la carga fallara, la página se libera igual
+            setTimeout(function () {
+              h.classList.remove("cargando", "carga-saliendo");
+            }, 5000);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
