@@ -48,5 +48,27 @@ const imagen = new URL("/og.png", Astro.site);
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <slot />
+
+    <script>
+      // Aparición al bajar: cada tarjeta entra una sola vez, en orden dentro de su grupo
+      const aparecer = document.querySelectorAll<HTMLElement>(
+        ".tarjetas > li, .pasos > li, .datos > li, .preguntas details, .franja",
+      );
+      aparecer.forEach((el) => {
+        const hermanos = el.parentElement ? [...el.parentElement.children] : [el];
+        el.style.setProperty("--retraso", `${hermanos.indexOf(el) * 90}ms`);
+      });
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("visible");
+            observador.unobserve(e.target);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      aparecer.forEach((el) => observador.observe(el));
+    </script>
   </body>
 </html>

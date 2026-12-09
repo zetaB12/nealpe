@@ -181,3 +181,25 @@ p {
   background: var(--amarillo-acento);
   transform: skewX(-20deg);
 }
+
+/* ---------- Aparición al bajar (el script está en Base.astro) ----------
+   Las tarjetas suben 24 px "a saltos" y aterrizan en su sitio, una tras otra.
+   Solo con JavaScript activo y si el sistema no pide reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .js :is(.tarjetas > li, .pasos > li, .datos > li, .preguntas details, .franja):not(.visible) {
+    opacity: 0;
+  }
+  .js :is(.tarjetas > li, .pasos > li, .datos > li, .preguntas details, .franja).visible {
+    animation: aterrizar 360ms steps(4, jump-start) var(--retraso, 0ms) both;
+  }
+}
+@keyframes aterrizar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
