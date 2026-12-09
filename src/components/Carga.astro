@@ -8,7 +8,8 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   El logo viene de public/logo.svg separado en dos piezas: los lados y la diagonal "\".
   La diagonal se "gasta" mientras de ella salen los bloques de la barra.
 -->
-<div class="carga" id="carga" role="status" aria-label="Cargando">
+<!-- Clase "carga--libre": muestra la carga sin el marco de ventana. Quitarla para volver a la ventana retro. -->
+<div class="carga carga--libre" id="carga" role="status" aria-label="Cargando">
   <div class="carga__cortina carga__cortina--i"></div>
   <div class="carga__cortina carga__cortina--d"></div>
 
@@ -173,7 +174,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     top: 0;
     bottom: 0;
     width: 50%;
-    background: var(--crema);
+    background: var(--lienzo);
   }
   .carga__cortina--i {
     left: 0;
@@ -185,10 +186,10 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   .carga__ventana {
     position: relative;
     width: min(400px, 100%);
-    background: var(--crema);
-    border: 3px solid var(--negro);
+    background: var(--superficie);
+    border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
-    box-shadow: 8px 8px 0 var(--negro);
+    box-shadow: 8px 8px 0 var(--sombra-color);
     overflow: hidden;
   }
   .carga__barra {
@@ -198,7 +199,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     gap: 12px;
     padding: 8px 12px;
     background: var(--morado-ventana);
-    border-bottom: 3px solid var(--negro);
+    border-bottom: 3px solid var(--linea);
   }
   .carga__titulo {
     display: inline-flex;
@@ -221,9 +222,24 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   .carga__controles span {
     width: 20px;
     height: 20px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
+    background: var(--superficie);
+    border: 2px solid var(--linea);
     border-radius: 3px;
+  }
+
+  /* Versión sin ventana: se oculta el marco, la barra morada y la sombra */
+  .carga--libre .carga__ventana {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .carga--libre .carga__barra {
+    display: none;
+  }
+  .carga--libre .carga__cuerpo {
+    padding: 0;
   }
 
   .carga__cuerpo {
@@ -289,9 +305,9 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     left: calc(4px + (100% - 8px) * var(--avance) - 4px);
     width: 28px;
     height: 28px;
-    color: var(--negro);
-    filter: drop-shadow(2px 0 0 var(--crema)) drop-shadow(-2px 0 0 var(--crema))
-      drop-shadow(0 2px 0 var(--crema)) drop-shadow(0 -2px 0 var(--crema));
+    color: var(--tinta);
+    filter: drop-shadow(2px 0 0 var(--lienzo)) drop-shadow(-2px 0 0 var(--lienzo))
+      drop-shadow(0 2px 0 var(--lienzo)) drop-shadow(0 -2px 0 var(--lienzo));
     transform: rotate(-8deg);
     pointer-events: none;
   }
@@ -304,8 +320,8 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     width: 100%;
     height: 44px;
     padding: 4px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
+    background: var(--superficie);
+    border: 2px solid var(--linea);
     border-radius: 6px;
   }
   .carga__bloques i {
@@ -334,7 +350,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     width: 100%;
     margin: 0;
     padding-top: 12px;
-    border-top: 2px dashed var(--negro);
+    border-top: 2px dashed var(--linea);
     font-size: 14px;
     line-height: 1.4;
     min-height: calc(12px + 2px + 1.4em);
@@ -358,11 +374,11 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
       animation: carga-cortina 300ms steps(5, jump-end) both;
     }
     .carga.sale .carga__cortina--i {
-      border-right: 2px solid var(--negro);
+      border-right: 2px solid var(--linea);
       --sentido: -1;
     }
     .carga.sale .carga__cortina--d {
-      border-left: 2px solid var(--negro);
+      border-left: 2px solid var(--linea);
       --sentido: 1;
     }
   }

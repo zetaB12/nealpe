@@ -101,9 +101,9 @@ const whatsapp = "https://wa.me/51942768787";
     bottom: -16px;
     width: 30px;
     height: 30px;
-    color: var(--negro);
-    filter: drop-shadow(2px 0 0 var(--crema)) drop-shadow(-2px 0 0 var(--crema))
-      drop-shadow(0 2px 0 var(--crema)) drop-shadow(0 -2px 0 var(--crema));
+    color: var(--tinta);
+    filter: drop-shadow(2px 0 0 var(--lienzo)) drop-shadow(-2px 0 0 var(--lienzo))
+      drop-shadow(0 2px 0 var(--lienzo)) drop-shadow(0 -2px 0 var(--lienzo));
     transform: rotate(-8deg);
   }
 
@@ -159,10 +159,10 @@ const whatsapp = "https://wa.me/51942768787";
     padding-right: 8px;
   }
   .ventana {
-    background: var(--crema);
-    border: 3px solid var(--negro);
+    background: var(--superficie);
+    border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
-    box-shadow: 8px 8px 0 var(--negro);
+    box-shadow: 8px 8px 0 var(--sombra-color);
     overflow: hidden;
   }
   .ventana__barra {
@@ -172,7 +172,7 @@ const whatsapp = "https://wa.me/51942768787";
     gap: 12px;
     padding: 10px 14px;
     background: var(--morado-ventana);
-    border-bottom: 3px solid var(--negro);
+    border-bottom: 3px solid var(--linea);
   }
   .ventana__titulo {
     display: inline-flex;
@@ -197,8 +197,8 @@ const whatsapp = "https://wa.me/51942768787";
     place-items: center;
     width: 26px;
     height: 26px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
+    background: var(--superficie);
+    border: 2px solid var(--linea);
     border-radius: 3px;
   }
   .ventana__controles svg {
@@ -218,13 +218,13 @@ const whatsapp = "https://wa.me/51942768787";
     background-image: linear-gradient(rgb(125 122 227 / 0.18) 2px, transparent 2px),
       linear-gradient(90deg, rgb(125 122 227 / 0.18) 2px, transparent 2px);
     background-size: 24px 24px;
-    border: 2px solid var(--negro);
+    border: 2px solid var(--linea);
     border-radius: 6px;
   }
   .reservado span {
     padding: 4px 8px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
+    background: var(--superficie);
+    border: 2px solid var(--linea);
     border-radius: 4px;
     font-size: 13px;
     font-weight: 700;
@@ -237,8 +237,8 @@ const whatsapp = "https://wa.me/51942768787";
     right: -16px;
     margin: 0;
     padding: 12px 16px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
+    background: var(--superficie);
+    border: 2px solid var(--linea);
     border-radius: var(--radio-boton);
     box-shadow: var(--sombra);
     font-family: var(--fuente-titulo);
@@ -258,13 +258,13 @@ const whatsapp = "https://wa.me/51942768787";
   .globo::before {
     bottom: -14px;
     border-width: 14px 14px 0 0;
-    border-color: var(--negro) transparent transparent transparent;
+    border-color: var(--linea) transparent transparent transparent;
   }
   .globo::after {
     bottom: -9px;
     left: 18px;
     border-width: 9px 9px 0 0;
-    border-color: var(--crema) transparent transparent transparent;
+    border-color: var(--superficie) transparent transparent transparent;
   }
 
   /* Escritorio angosto: botones apilados con el mismo ancho y globo dentro del margen */

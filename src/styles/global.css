@@ -7,15 +7,37 @@
   --lila: #dfd9fd;
   --morado-franja: #35335d;
 
+  /* Roles que cambian con el tema (claro por defecto; oscuro en :root[data-tema="dark"]) */
+  --lienzo: var(--crema); /* fondo de la página */
+  --superficie: var(--crema); /* tarjetas, menú, ventanas, globos */
+  --tinta: var(--negro); /* texto general */
+  --linea: var(--negro); /* bordes y rayas */
+  --sombra-color: var(--negro); /* sombra dura */
+  /* Fijos en los dos temas: texto negro sobre amarillo y sobre las tarjetas pastel; crema sobre morado oscuro */
+
   --fuente-titulo: "Pixelify Sans", system-ui, sans-serif;
   --fuente-texto: "Manrope", system-ui, sans-serif;
 
   --ancho: 1100px;
   --margen: 24px;
-  --borde: 2px solid var(--negro);
-  --sombra: 4px 4px 0 var(--negro);
+  --borde: 2px solid var(--linea);
+  --sombra: 4px 4px 0 var(--sombra-color);
   --radio-boton: 8px;
   --radio-tarjeta: 12px;
+}
+
+/* Tema oscuro: negro de noche. La sombra dura pasa a crema (una sombra negra no se vería sobre negro);
+   amarillos, pasteles y la franja de contacto (#35335d) no cambian */
+:root[data-tema="dark"] {
+  color-scheme: dark;
+  --lienzo: #000000;
+  --superficie: #111111;
+  --tinta: var(--crema);
+  --linea: var(--crema);
+  --sombra-color: var(--crema);
+}
+:root[data-tema="light"] {
+  color-scheme: light;
 }
 
 @media (max-width: 640px) {
@@ -52,8 +74,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--crema);
-  color: var(--negro);
+  background: var(--lienzo);
+  color: var(--tinta);
   font-family: var(--fuente-texto);
   font-weight: 500;
   font-size: 16px;
@@ -112,13 +134,14 @@ p {
   border: var(--borde);
   border-radius: var(--radio-boton);
   font-weight: 700;
+  color: var(--negro);
 }
 .saltar:focus {
   top: 8px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--negro);
+  outline: 3px solid var(--linea);
   outline-offset: 3px;
 }
 
@@ -133,8 +156,8 @@ p {
   border: var(--borde);
   border-radius: var(--radio-boton);
   box-shadow: var(--sombra);
-  background: var(--crema);
-  color: var(--negro);
+  background: var(--superficie);
+  color: var(--tinta);
   font-family: var(--fuente-texto);
   font-size: 16px;
   font-weight: 700;
@@ -152,16 +175,17 @@ p {
 }
 .boton--principal {
   background: var(--amarillo);
+  color: var(--negro);
 }
 @media (hover: hover) {
   .boton:hover {
     transform: translate(0, -2px);
-    box-shadow: 4px 6px 0 var(--negro);
+    box-shadow: 4px 6px 0 var(--sombra-color);
   }
 }
 .boton:active {
   transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--negro);
+  box-shadow: 0 0 0 var(--sombra-color);
 }
 
 /* Antetítulo con barra amarilla */
@@ -209,4 +233,9 @@ p {
 /* Mientras se ve la pantalla de carga, el hero espera: su animación arranca cuando ella se retira */
 .cargando :is(.ventana, .resaltado, .cursor, .globo, .mano, .destellos i) {
   animation-play-state: paused !important;
+}
+
+/* Texto sobre el resaltado amarillo: siempre negro, también en el tema oscuro */
+.resaltado {
+  color: var(--negro);
 }

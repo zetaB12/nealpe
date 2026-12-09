@@ -119,13 +119,13 @@ const whatsapp = "https://wa.me/51942768787";
     top: 0;
     z-index: 10;
     padding-block: 24px;
-    background: var(--crema);
+    background: var(--lienzo);
     transition: box-shadow 200ms ease-out;
   }
   /* Al bajar: línea inferior para separarla del contenido.
      La altura no cambia: si cambiara, movería la página y la barra parpadearía. */
   .barra.fija {
-    box-shadow: 0 2px 0 var(--negro);
+    box-shadow: 0 2px 0 var(--linea);
   }
   .barra__fila {
     display: flex;
@@ -161,7 +161,7 @@ const whatsapp = "https://wa.me/51942768787";
     border: var(--borde);
     border-radius: var(--radio-boton);
     box-shadow: var(--sombra);
-    background: var(--crema);
+    background: var(--superficie);
     overflow: hidden;
   }
   .menu li + li {
@@ -179,10 +179,12 @@ const whatsapp = "https://wa.me/51942768787";
   }
   .menu a[aria-current] {
     background: var(--amarillo);
+    color: var(--negro);
   }
   @media (hover: hover) {
     .menu a:not([aria-current]):hover {
       background: var(--lila);
+      color: var(--negro);
     }
   }
   .menu a:focus-visible {
@@ -194,6 +196,7 @@ const whatsapp = "https://wa.me/51942768787";
     align-items: center;
     gap: 12px;
   }
+
   .whatsapp {
     min-height: 44px;
     padding: 8px 16px;

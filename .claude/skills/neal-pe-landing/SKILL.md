@@ -73,7 +73,7 @@ El amarillo no se usa como color de letra sobre crema porque se lee mal. Resalta
 
 ## Secciones en orden
 
-1. Barra: logo NEAL.PE, menú (Inicio, Servicios, Proyectos, Sobre mí, Contacto), selector claro y oscuro, acceso a WhatsApp.
+1. Barra (fija al bajar): logo NEAL.PE, menú (Inicio, Servicios, Proyectos, Sobre mí, Contacto), acceso a WhatsApp. El selector claro y oscuro se quitó por decisión del usuario (no le gustó su diseño); puede volver más adelante.
 2. Hero: antetítulo DESARROLLO DIGITAL. Título "Ideas digitales que hacen crecer tu negocio." con "tu negocio." resaltado e icono de cursor. Texto "Diseño, desarrollo y tecnología para convertir tus ideas en productos reales, útiles y con impacto." Botones "Contáctame por WhatsApp" y "Ver proyectos". A la derecha, ventana retro "neal.pe" con ilustración y globo "Hola, soy Deyvi 👋".
 3. Servicios: título "Soluciones digitales de principio a fin." y texto "Te ayudo a crear, automatizar y potenciar tu negocio con tecnología." Cuatro tarjetas con icono y flecha:
    - Desarrollo Web: Páginas y sistemas a medida, rápidos y seguros.
@@ -86,7 +86,7 @@ El amarillo no se usa como color de letra sobre crema porque se lee mal. Resalta
      Automotriz Plus queda fuera hasta que tenga enlace.
      Filtros solo para categorías que tengan proyectos.
 5. Cómo trabajo: pasos confirmados por el usuario.
-6. Sobre mí: ilustración, "Hola, soy Deyvi 👋" y "Desarrollador, creador digital y apasionado por la tecnología. Ayudo a negocios a materializar sus ideas con soluciones digitales reales." Lista de datos confirmados.
+6. Sobre mí: foto de Deyvi (public/profile-98.webp, 96 x 128 px, se muestra al doble y con píxeles nítidos) dentro de un arco lila sobre el fondo pixel amarillo, "Hola, soy Deyvi 👋" y "Desarrollador, creador digital y apasionado por la tecnología. Ayudo a negocios a materializar sus ideas con soluciones digitales reales." Lista de datos confirmados.
 7. Preguntas frecuentes: solo con respuestas del usuario.
 8. Franja de contacto: logo, "¿Tienes una idea o proyecto?", "Hablemos y hagámoslo realidad." y botón "Contáctame por WhatsApp".
 9. Pie de página (componente Pie.astro): fondo crema con borde superior negro de 2 px. Tres columnas: logo NEAL.PE con el texto del hero; "Navegación" con los mismos enlaces del menú; "Contacto" con WhatsApp 942 768 787 e Instagram @neal.pe. Los títulos de columna usan el antetítulo con barra amarilla. Abajo, separada por una línea discontinua: "© año NEAL.PE. Todos los derechos reservados." (año automático) y botón secundario "Volver arriba" con flecha. En tableta, logo arriba y dos columnas; en celular, el botón va a todo el ancho sobre el copyright. Sin datos nuevos: ni correo, ni dirección, ni redes no confirmadas.
@@ -117,3 +117,20 @@ Astro, un componente por sección en src/components. Construye una sección por 
 ## Datos pendientes de preguntar
 
 Si Akari y Rejuvena son clientes reales o demos; pasos de trabajo; precios, plazos y soporte; correo; colores del modo oscuro; archivo del logo e ilustraciones.
+
+## Tema oscuro (inactivo)
+
+El botón selector se quitó y la web se muestra siempre en claro. Quedan las variables de rol en global.css y la paleta oscura definida en `:root[data-tema="dark"]`, sin usarse, para reactivarla más adelante: haría falta un botón nuevo (diseño por definir con el usuario) que ponga `data-tema` en `<html>`, y un script en la cabecera de Base.astro que lo aplique antes de pintar. No escribas colores a mano en los componentes.
+
+| Rol | Claro | Oscuro |
+| --- | --- | --- |
+| --lienzo (fondo de página) | #FCF5EE | #000000 |
+| --superficie (menú, tarjetas, ventanas, globos) | #FCF5EE | #111111 |
+| --tinta (texto) | #000000 | #FCF5EE |
+| --linea (bordes y rayas) | #000000 | #FCF5EE |
+| --sombra-color | #000000 | #FCF5EE (una sombra negra no se ve sobre negro) |
+
+- No cambian en ningún tema: amarillos, morado de ventana, lila, tarjetas pastel, portadas de proyectos y franja de contacto (#35335D).
+- Texto sobre amarillo o sobre pasteles: siempre var(--negro) (el resaltado, botones principales, menú activo, números, checks). Texto sobre morado oscuro: var(--crema).
+- Para reactivarlo: el atributo es data-tema="light|dark" en <html>; antes se guardaba en localStorage ("tema") y, sin elección, se seguía el del sistema.
+- Si agregas un componente, usa --lienzo, --superficie, --tinta, --linea y --sombra-color; nunca var(--negro) ni var(--crema) para fondos, textos o bordes generales.

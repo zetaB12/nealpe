@@ -8,9 +8,15 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
   <div class="contenedor sobre-mi__rejilla">
     <div class="retrato">
       <span class="retrato__fondo" aria-hidden="true"></span>
-      <!-- Reemplazar por <img src="/sobre-mi.png" alt="Ilustración de Deyvi con lentes y polo negro" width="520" height="520"> cuando llegue la ilustración -->
-      <div class="retrato__reservado" role="img" aria-label="Espacio reservado para la ilustración de perfil de Deyvi">
-        <span>Ilustración pendiente</span>
+      <div class="retrato__arco">
+        <img
+          src="/profile-98.webp"
+          alt="Retrato de Deyvi en blanco y negro"
+          width="96"
+          height="128"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
 
@@ -51,10 +57,11 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
   }
 
   /* Retrato con fondo pixel amarillo */
+  /* La foto es de 96 x 128 px y se muestra al doble (192 x 256) para que cada píxel quede exacto */
   .retrato {
     position: relative;
     width: 240px;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
   }
   .retrato__fondo {
     position: absolute;
@@ -65,23 +72,24 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
       84% 40%, 84% 24%, 92% 24%, 92% 16%, 100% 16%, 100% 100%, 0% 100%
     );
   }
-  .retrato__reservado {
+  .retrato__arco {
     position: absolute;
-    inset: 12% 10% 0;
-    display: grid;
-    place-items: center;
+    inset: 16% 10% 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
     background: var(--lila);
-    border: 2px dashed var(--negro);
+    border: var(--borde);
     border-bottom: 0;
     border-radius: 50% 50% 0 0 / 40% 40% 0 0;
   }
-  .retrato__reservado span {
-    padding: 4px 8px;
-    background: var(--crema);
-    border: 2px solid var(--negro);
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 700;
+  .retrato__arco img {
+    display: block;
+    width: 192px;
+    height: 256px;
+    max-width: none;
+    image-rendering: pixelated;
   }
 
   .texto {
@@ -126,6 +134,7 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
     width: 28px;
     height: 28px;
     background: var(--amarillo);
+    color: var(--negro);
     border: var(--borde);
     border-radius: 4px;
   }
@@ -137,11 +146,8 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
   /* Tableta: retrato y texto arriba, datos abajo */
   @media (max-width: 920px) {
     .sobre-mi__rejilla {
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 240px minmax(0, 1fr);
       gap: 32px;
-    }
-    .retrato {
-      width: 200px;
     }
     .datos {
       grid-column: 1 / -1;
@@ -158,9 +164,6 @@ const datos = ["+5 años de experiencia", "+20 proyectos desarrollados", "Client
     }
     .sobre-mi__rejilla {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .retrato {
-      width: min(220px, 70%);
     }
     h2 {
       font-size: 30px;

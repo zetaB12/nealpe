@@ -114,7 +114,7 @@ const proyectos = [
     display: flex;
     flex-direction: column;
     width: 100%;
-    background: var(--crema);
+    background: var(--superficie);
     border: var(--borde);
     border-radius: var(--radio-tarjeta);
     box-shadow: var(--sombra);
@@ -193,17 +193,18 @@ const proyectos = [
   @media (hover: hover) {
     .proyecto:hover {
       transform: translate(0, -2px);
-      box-shadow: 4px 6px 0 var(--negro);
+      box-shadow: 4px 6px 0 var(--sombra-color);
     }
     .proyecto:hover .proyecto__flecha {
       background: var(--amarillo);
+      color: var(--negro);
       outline: 2px solid var(--negro);
       transform: translate(2px, -2px);
     }
   }
   .proyecto:active {
     transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--negro);
+    box-shadow: 0 0 0 var(--sombra-color);
   }
 
   /* Celular: una columna */

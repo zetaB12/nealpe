@@ -132,6 +132,7 @@ const enlaceWhatsApp = (servicio: string) =>
     min-height: 220px;
     padding: 24px 24px 56px;
     background: var(--fondo);
+    color: var(--negro); /* las tarjetas pastel llevan texto negro en los dos temas */
     border: var(--borde);
     border-radius: var(--radio-tarjeta);
     box-shadow: var(--sombra);
@@ -173,7 +174,7 @@ const enlaceWhatsApp = (servicio: string) =>
   @media (hover: hover) {
     .tarjeta:hover {
       transform: translate(0, -2px);
-      box-shadow: 4px 6px 0 var(--negro);
+      box-shadow: 4px 6px 0 var(--sombra-color);
     }
     .tarjeta:hover .tarjeta__flecha {
       background: var(--crema);
@@ -183,7 +184,7 @@ const enlaceWhatsApp = (servicio: string) =>
   }
   .tarjeta:active {
     transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--negro);
+    box-shadow: 0 0 0 var(--sombra-color);
   }
 
 

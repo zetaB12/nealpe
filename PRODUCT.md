@@ -31,14 +31,14 @@ Results-focused: solutions that serve the business (efficiency, growth, working 
 
 - Stack: Astro (existing project, managed with pnpm). One component per section in `src/components`.
 - Built one section at a time, with user approval before moving on; checked on mobile (from 360 px) and desktop.
-- Light and dark mode selector planned; dark-mode colors not yet decided.
+- Light and dark mode selector: built on 2026-12-09, then removed at the user's request (they disliked its design; "maybe later"). The site is light only. The role-based color variables and a dormant dark palette (page #000000, surfaces #111111, cream text, lines and hard shadows) remain in `global.css` and the skill, section "Tema oscuro (inactivo)". Any new toggle needs a new design agreed with the user.
 - Undecided, do not invent: work process steps, prices, timelines, support terms, email, FAQ answers.
 
 ## Brand Commitments
 
 The brand is fully defined in the project skill `.claude/skills/neal-pe-landing/SKILL.md` and the reference image `diseno/referencia.png` (kept out of `public/` so it is not published). That skill is binding: its colors, typography, shape, retro pixel style, section order and copy must not be changed. Requests in chat override the skill; nothing else does.
 
-Logo: original raster `diseno/logo-neal.png`; site uses the pixel-faithful vector `public/logo.svg` (approved by the user). Illustrations (hero, about) not yet delivered: use same-size placeholders.
+Logo: original raster `diseno/logo-neal.png`; site uses the pixel-faithful vector `public/logo.svg` (approved by the user). The about section uses the user's portrait `public/profile-98.webp` (96 x 128 px, dithered black and white, transparent), shown at exactly 2x with `image-rendering: pixelated`; do not scale it by fractions. The hero illustration is not delivered yet: keep the same-size placeholder.
 
 ## Evidence on Hand
 
