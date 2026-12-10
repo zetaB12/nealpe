@@ -1,81 +1,376 @@
 ---
-import Destello from "@phosphor-icons/core/bold/sparkle-bold.svg";
-import Plato from "@phosphor-icons/core/bold/bowl-steam-bold.svg";
-import Flecha from "@phosphor-icons/core/bold/arrow-up-right-bold.svg";
+import Destello from '@phosphor-icons/core/bold/sparkle-bold.svg';
+import Plato from '@phosphor-icons/core/bold/bowl-steam-bold.svg';
+import Flecha from '@phosphor-icons/core/bold/arrow-up-right-bold.svg';
+import Izquierda from '@phosphor-icons/core/bold/arrow-left-bold.svg';
+import Derecha from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import Cuadricula from '@phosphor-icons/core/bold/squares-four-bold.svg';
+import Carrusel from '@phosphor-icons/core/bold/slideshow-bold.svg';
+import Reloj from '@phosphor-icons/core/bold/hourglass-medium-bold.svg';
 
 const proyectos = [
   {
-    numero: "01",
-    nombre: "Rejuvena",
-    rubro: "Medicina estética",
-    etiquetas: ["Web", "Reserva de citas"],
-    url: "https://rejuvena.neal.pe",
-    fondo: "#EDB595",
-    texto: "#000000",
-    Icono: Destello,
+    numero: '01',
+    nombre: 'Rejuvena',
+    rubro: 'Medicina estética',
+    etiquetas: ['Web', 'Reserva de citas'],
+    url: 'https://rejuvena.neal.pe',
+    fondo: '#EDB595',
+    texto: '#000000',
+    Icono: Destello
   },
   {
-    numero: "02",
-    nombre: "Akari",
-    rubro: "Shawarma en Trujillo",
-    etiquetas: ["Web", "Carta", "Pedidos por WhatsApp"],
-    url: "https://akari.neal.pe",
-    fondo: "#2D5496",
-    texto: "#FFFFFF",
-    Icono: Plato,
+    numero: '02',
+    nombre: 'Akari',
+    rubro: 'Shawarma en Trujillo',
+    etiquetas: ['Web', 'Carta', 'Pedidos por WhatsApp'],
+    url: 'https://akari.neal.pe',
+    fondo: '#2D5496',
+    texto: '#FFFFFF',
+    Icono: Plato
   },
+  // Espacios reservados: no son proyectos. Se reemplazan por trabajos reales cuando haya enlace.
+  {
+    numero: '03',
+    nombre: 'Pronto',
+    rubro: 'Aquí irá un nuevo trabajo',
+    etiquetas: ['Espacio reservado'],
+    url: '',
+    fondo: '#DFD9FD',
+    texto: '#000000',
+    Icono: Reloj
+  },
+  {
+    numero: '04',
+    nombre: 'Pronto',
+    rubro: 'Aquí irá un nuevo trabajo',
+    etiquetas: ['Espacio reservado'],
+    url: '',
+    fondo: '#2D2C52',
+    texto: '#FFFFFF',
+    Icono: Reloj
+  },
+  {
+    numero: '05',
+    nombre: 'Pronto',
+    rubro: 'Aquí irá un nuevo trabajo',
+    etiquetas: ['Espacio reservado'],
+    url: '',
+    fondo: '#DFD9FD',
+    texto: '#000000',
+    Icono: Reloj
+  },
+  {
+    numero: '06',
+    nombre: 'Pronto',
+    rubro: 'Aquí irá un nuevo trabajo',
+    etiquetas: ['Espacio reservado'],
+    url: '',
+    fondo: '#2D2C52',
+    texto: '#FFFFFF',
+    Icono: Reloj
+  }
 ];
 ---
 
-<section class="proyectos" id="proyectos" aria-labelledby="proyectos-titulo">
+<section
+  class="proyectos"
+  id="proyectos"
+  data-vista="carrusel"
+  aria-labelledby="proyectos-titulo"
+>
   <div class="contenedor">
-    <div class="encabezado">
-      <p class="antetitulo">Portafolio</p>
-      <h2 id="proyectos-titulo">Trabajos <span class="resaltado">destacados.</span></h2>
-      <p class="encabezado__texto">Proyectos reales, ideas con impacto.</p>
+    <div class="cabecera">
+      <div class="encabezado">
+        <p class="antetitulo">Portafolio</p>
+        <h2 id="proyectos-titulo">
+          Trabajos <span class="resaltado">destacados.</span>
+        </h2>
+        <p class="encabezado__texto">Proyectos reales, ideas con impacto.</p>
+      </div>
+      <button
+        type="button"
+        class="vista"
+        aria-pressed="false"
+        aria-controls="pista-proyectos"
+        aria-label="Ver 4 proyectos a la vez"
+        title="Ver 4 proyectos a la vez"
+      >
+        <Cuadricula
+          class="vista__icono vista__icono--cuadricula"
+          aria-hidden="true"
+        />
+        <Carrusel
+          class="vista__icono vista__icono--carrusel"
+          aria-hidden="true"
+        />
+      </button>
     </div>
 
-    <ul class="tarjetas">
-      {
-        proyectos.map(({ numero, nombre, rubro, etiquetas, url, fondo, texto, Icono }) => (
-          <li>
-            <a
-              class="proyecto"
-              href={url}
-              target="_blank"
-              rel="noopener"
-              style={`--fondo: ${fondo}; --texto: ${texto}`}
-            >
-              <div class="proyecto__portada">
-                <div>
-                  <p class="proyecto__nombre">{nombre}</p>
-                  <p class="proyecto__rubro">{rubro}</p>
-                </div>
-                <Icono class="proyecto__icono" aria-hidden="true" />
-              </div>
-              <div class="proyecto__pie">
-                <div>
-                  <h3>
-                    {numero} / {nombre}
-                  </h3>
-                  <p class="proyecto__etiquetas">{etiquetas.join(" · ")}</p>
-                </div>
-                <span class="proyecto__flecha" aria-hidden="true">
-                  <Flecha />
-                </span>
-              </div>
-              <span class="sr-solo">(abre {url.replace("https://", "")} en una pestaña nueva)</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div
+      class="carrusel"
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label="Proyectos"
+    >
+      <ul class="tarjetas" id="pista-proyectos" tabindex="0">
+        {proyectos.map(
+          ({ numero, nombre, rubro, etiquetas, url, fondo, texto, Icono }) => {
+            const Etiqueta = url ? 'a' : 'div';
+            const enlace = url
+              ? { href: url, target: '_blank', rel: 'noopener' }
+              : {};
+            return (
+              <li>
+                <Etiqueta
+                  class:list={['proyecto', { 'proyecto--reservado': !url }]}
+                  style={`--fondo: ${fondo}; --texto: ${texto}`}
+                  {...enlace}
+                >
+                  <div class="proyecto__portada">
+                    <div>
+                      <p class="proyecto__nombre">{nombre}</p>
+                      <p class="proyecto__rubro">{rubro}</p>
+                    </div>
+                    <Icono class="proyecto__icono" aria-hidden="true" />
+                  </div>
+                  <div class="proyecto__pie">
+                    <div>
+                      <h3>
+                        {numero}<span class="nombre-largo"> / {nombre}</span>
+                      </h3>
+                      <p class="proyecto__etiquetas">{etiquetas.join(' · ')}</p>
+                    </div>
+                    {url && (
+                      <span class="proyecto__flecha" aria-hidden="true">
+                        <Flecha />
+                      </span>
+                    )}
+                  </div>
+                  {url && (
+                    <span class="sr-solo">
+                      (abre {url.replace('https://', '')} en una pestaña nueva)
+                    </span>
+                  )}
+                </Etiqueta>
+              </li>
+            );
+          }
+        )}
+      </ul>
+
+      <div class="controles">
+        <button
+          type="button"
+          class="control"
+          data-dir="-1"
+          aria-controls="pista-proyectos"
+          aria-label="Proyecto anterior"
+        >
+          <Izquierda aria-hidden="true" />
+        </button>
+        <p class="contador" aria-live="polite">
+          <span data-actual>1</span> / <span data-total>4</span>
+        </p>
+        <button
+          type="button"
+          class="control"
+          data-dir="1"
+          aria-controls="pista-proyectos"
+          aria-label="Proyecto siguiente"
+        >
+          <Derecha aria-hidden="true" />
+        </button>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const carrusel = document.querySelector<HTMLElement>('.carrusel');
+  const pista = carrusel?.querySelector<HTMLElement>('.tarjetas');
+  if (carrusel && pista) {
+    const prev = carrusel.querySelector<HTMLButtonElement>('[data-dir="-1"]')!;
+    const next = carrusel.querySelector<HTMLButtonElement>('[data-dir="1"]')!;
+    const actual = carrusel.querySelector<HTMLElement>('[data-actual]')!;
+    const total = carrusel.querySelector<HTMLElement>('[data-total]')!;
+    const tarjetas = [...pista.children] as HTMLElement[];
+    const paso = () => {
+      const gap = parseFloat(getComputedStyle(pista).columnGap) || 0;
+      return tarjetas[0].getBoundingClientRect().width + gap;
+    };
+    const actualizar = () => {
+      const max = pista.scrollWidth - pista.clientWidth;
+      prev.disabled = pista.scrollLeft <= 2;
+      next.disabled = pista.scrollLeft >= max - 2;
+      // "actual" = última tarjeta visible por completo
+      const visibles = Math.max(1, Math.round(pista.clientWidth / paso()));
+      const primera = Math.round(pista.scrollLeft / paso());
+      actual.textContent = String(
+        Math.min(tarjetas.length, primera + visibles)
+      );
+      total.textContent = String(tarjetas.length);
+    };
+    // Cambio de vista: 2 tarjetas grandes <-> 4 tarjetas compactas en la misma fila
+    const seccion = document.getElementById('proyectos')!;
+    const vista = seccion.querySelector<HTMLButtonElement>('.vista')!;
+    vista.addEventListener('click', () => {
+      const cuadricula = seccion.dataset.vista !== 'cuadricula';
+      seccion.dataset.vista = cuadricula ? 'cuadricula' : 'carrusel';
+      vista.setAttribute('aria-pressed', String(cuadricula));
+      const texto = cuadricula
+        ? 'Ver 2 proyectos a la vez'
+        : 'Ver 4 proyectos a la vez';
+      vista.setAttribute('aria-label', texto);
+      vista.title = texto;
+      pista.scrollLeft = 0;
+      actualizar();
+    });
+    const ir = (dir: number) =>
+      pista.scrollBy({ left: dir * paso(), behavior: 'smooth' });
+    prev.addEventListener('click', () => ir(-1));
+    next.addEventListener('click', () => ir(1));
+    pista.addEventListener('scroll', () => requestAnimationFrame(actualizar), {
+      passive: true
+    });
+    pista.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        ir(1);
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        ir(-1);
+      }
+    });
+    addEventListener('resize', actualizar);
+    actualizar();
+  }
+</script>
 
 <style>
   .proyectos {
     padding-block: 32px 64px;
+  }
+
+  .cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .cabecera .encabezado {
+    margin-bottom: 0;
+  }
+  .vista {
+    display: none;
+    flex-shrink: 0;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--superficie);
+    color: var(--negro);
+    border: var(--borde);
+    border-radius: var(--radio-boton);
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out,
+      background-color 120ms ease-out;
+  }
+  :global(.js) .vista {
+    display: grid;
+  }
+  .vista :global(svg) {
+    grid-area: 1 / 1;
+    width: 24px;
+    height: 24px;
+  }
+  .vista[aria-pressed='true'] {
+    background: var(--amarillo);
+  }
+  .vista__icono--carrusel,
+  .vista[aria-pressed='true'] .vista__icono--cuadricula {
+    display: none;
+  }
+  .vista[aria-pressed='true'] .vista__icono--carrusel {
+    display: block;
+  }
+  .vista:focus-visible {
+    outline: 3px solid var(--negro);
+    outline-offset: 3px;
+  }
+  .vista:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--sombra-color);
+  }
+  @media (hover: hover) {
+    .vista:hover {
+      transform: translate(0, -2px);
+      box-shadow: 4px 6px 0 var(--sombra-color);
+    }
+  }
+
+  /* Vista "las 4 juntas": una sola fila con las 4 tarjetas, del mismo tamaño y compactas */
+  [data-vista="cuadricula"] .tarjetas {
+    gap: 16px;
+  }
+  [data-vista="cuadricula"] .tarjetas li {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+  [data-vista="cuadricula"] .proyecto__portada {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 16px;
+    min-height: 150px;
+    padding: 16px;
+  }
+  [data-vista="cuadricula"] .proyecto__nombre {
+    font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+  [data-vista="cuadricula"] .proyecto__rubro {
+    font-size: 14px;
+  }
+  [data-vista="cuadricula"] .proyecto__icono {
+    width: 40px;
+    height: 40px;
+  }
+  [data-vista="cuadricula"] .proyecto__pie {
+    padding: 12px 16px 14px;
+    align-items: flex-start;
+  }
+  [data-vista="cuadricula"] .proyecto h3 {
+    font-size: 14px;
+  }
+  [data-vista="cuadricula"] .proyecto__etiquetas {
+    font-size: 13px;
+  }
+  [data-vista="cuadricula"] .proyecto__flecha {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    [data-vista="cuadricula"] .tarjetas {
+      gap: 10px;
+    }
+    [data-vista="cuadricula"] .tarjetas li {
+      flex-basis: calc((100% - 30px) / 4);
+    }
+    [data-vista="cuadricula"] .proyecto__portada {
+      min-height: 130px;
+      padding: 12px;
+    }
+    [data-vista="cuadricula"] .proyecto__nombre {
+      font-size: 17px;
+    }
+    [data-vista="cuadricula"] .proyecto__rubro,
+    [data-vista="cuadricula"] .proyecto__etiquetas {
+      display: none;
+    }
   }
 
   .encabezado {
@@ -98,16 +393,95 @@ const proyectos = [
     line-height: 1.55;
   }
 
+  /* Carrusel: pista que se desliza de lado a lado y se detiene en cada tarjeta */
   .tarjetas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
     gap: 32px;
-    margin: 0;
-    padding: 0;
+    margin: 0 -12px 0 -4px;
+    padding: 6px 12px 14px 4px; /* aire para la sombra dura y el salto al pasar el cursor */
     list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .tarjetas::-webkit-scrollbar {
+    display: none;
+  }
+  .tarjetas:focus-visible {
+    outline: 3px solid var(--negro);
+    outline-offset: 2px;
   }
   .tarjetas li {
     display: flex;
+    min-width: 0;
+    flex: 0 0 calc((100% - 32px) / 2);
+    scroll-snap-align: start;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tarjetas {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .controles {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  :global(.js) .controles {
+    display: flex;
+  }
+  .contador {
+    min-width: 56px;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .control {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--amarillo);
+    color: var(--negro);
+    border: var(--borde);
+    border-radius: var(--radio-boton);
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .control :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .control:focus-visible {
+    outline: 3px solid var(--negro);
+    outline-offset: 3px;
+  }
+  .control:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--sombra-color);
+  }
+  .control:disabled {
+    background: var(--superficie);
+    color: var(--negro);
+    opacity: 0.4;
+    box-shadow: none;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .control:hover:not(:disabled) {
+      transform: translate(0, -2px);
+      box-shadow: 4px 6px 0 var(--sombra-color);
+    }
   }
 
   .proyecto {
@@ -191,20 +565,23 @@ const proyectos = [
   }
 
   @media (hover: hover) {
-    .proyecto:hover {
+    a.proyecto:hover {
       transform: translate(0, -2px);
       box-shadow: 4px 6px 0 var(--sombra-color);
     }
-    .proyecto:hover .proyecto__flecha {
+    a.proyecto:hover .proyecto__flecha {
       background: var(--amarillo);
       color: var(--negro);
       outline: 2px solid var(--negro);
       transform: translate(2px, -2px);
     }
   }
-  .proyecto:active {
+  a.proyecto:active {
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 var(--sombra-color);
+  }
+  .proyecto--reservado {
+    cursor: default;
   }
 
   /* Celular: una columna */
@@ -222,8 +599,49 @@ const proyectos = [
       font-size: 16px;
     }
     .tarjetas {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: 16px;
+    }
+    .tarjetas li {
+      flex-basis: calc(
+        100% - 28px
+      ); /* asoma la siguiente tarjeta para invitar a deslizar */
+    }
+    .controles {
+      justify-content: center;
+    }
+    .cabecera {
+      margin-bottom: 32px;
+    }
+    /* Las 4 juntas en celular: icono y número (los nombres no caben a este ancho) */
+    [data-vista="cuadricula"] .tarjetas {
+      gap: 8px;
+    }
+    [data-vista="cuadricula"] .tarjetas li {
+      flex-basis: calc((100% - 24px) / 4);
+    }
+    [data-vista="cuadricula"] .proyecto__portada {
+      align-items: center;
+      justify-content: center;
+      min-height: 84px;
+      padding: 8px;
+    }
+    [data-vista="cuadricula"] .proyecto__portada > div:first-child {
+      display: none;
+    }
+    [data-vista="cuadricula"] .proyecto__icono {
+      width: 34px;
+      height: 34px;
+    }
+    [data-vista="cuadricula"] .proyecto__pie {
+      justify-content: center;
+      padding: 8px 4px;
+    }
+    [data-vista="cuadricula"] .proyecto h3 {
+      font-size: 15px;
+      text-align: center;
+    }
+    [data-vista="cuadricula"] .proyecto h3 .nombre-largo {
+      display: none;
     }
     .proyecto__portada {
       min-height: 140px;

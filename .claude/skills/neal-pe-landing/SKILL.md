@@ -85,6 +85,7 @@ El amarillo no se usa como color de letra sobre crema porque se lee mal. Resalta
    - 02 Akari, shawarma en Trujillo: Web, Carta, Pedidos por WhatsApp. https://akari.neal.pe
      Automotriz Plus queda fuera hasta que tenga enlace.
      Filtros solo para categorías que tengan proyectos.
+     Las tarjetas van en un carrusel (desliza, flechas y contador) con botón para ver 2 grandes o 4 compactas en la misma fila. Las tarjetas "Pronto" 03 a 06 son espacios reservados sin enlace: se reemplazan por proyectos reales, nunca se inventan.
 5. Cómo trabajo: pasos confirmados por el usuario.
 6. Sobre mí: foto de Deyvi (public/profile-98.webp, 96 x 128 px, se muestra al doble y con píxeles nítidos) dentro de un arco lila sobre el fondo pixel amarillo, "Hola, soy Deyvi 👋" y "Desarrollador, creador digital y apasionado por la tecnología. Ayudo a negocios a materializar sus ideas con soluciones digitales reales." Lista de datos confirmados.
 7. Preguntas frecuentes: solo con respuestas del usuario.
