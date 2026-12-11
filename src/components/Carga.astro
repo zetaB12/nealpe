@@ -6,12 +6,13 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 <!--
   Pantalla de carga. Solo se ve la primera vez por visita (la decide el script de Base.astro).
   El logo viene de public/logo.svg separado en dos piezas: los lados y la diagonal "\".
-  La diagonal se "gasta" mientras de ella salen los bloques de la barra.
+  La diagonal se rellena a lo largo de su inclinación al ritmo de la barra: al 100% el logo queda completo.
 -->
 <!-- Clase "carga--libre": muestra la carga sin el marco de ventana. Quitarla para volver a la ventana retro. -->
 <div class="carga carga--libre" id="carga" role="status" aria-label="Cargando">
-  <div class="carga__cortina carga__cortina--i"></div>
-  <div class="carga__cortina carga__cortina--d"></div>
+  <!-- Cortina: dos mitades partidas por la prolongación de la diagonal del logo -->
+  <div class="carga__cortina carga__cortina--i" aria-hidden="true"><span></span></div>
+  <div class="carga__cortina carga__cortina--d" aria-hidden="true"><span></span></div>
 
   <div class="carga__ventana">
     <div class="carga__barra">
@@ -25,23 +26,13 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     <div class="carga__cuerpo">
       <div class="carga__marca" id="carga-marca">
         <div class="carga__logo" id="carga-logo" aria-hidden="true">
-          <svg viewBox="0 0 47 37" shape-rendering="crispEdges" focusable="false">
-          <path fill="#000000" d="M25 0h19v1h-19zM25 1h2v1h-2zM43 1h2v1h-2zM25 2h2v1h-2zM44 2h2v1h-2zM25 3h2v1h-2zM45 3h2v1h-2zM26 4h2v1h-2zM45 4h2v1h-2zM27 5h2v1h-2zM45 5h2v1h-2zM29 6h1v1h-1zM45 6h2v1h-2zM30 7h1v1h-1zM45 7h2v1h-2zM30 8h9v1h-9zM45 8h2v1h-2zM31 9h8v1h-8zM45 9h2v1h-2zM2 10h2v1h-2zM37 10h2v1h-2zM45 10h2v1h-2zM0 11h2v1h-2zM4 11h1v1h-1zM37 11h2v1h-2zM45 11h2v1h-2zM0 12h2v1h-2zM5 12h1v1h-1zM37 12h2v1h-2zM45 12h2v1h-2zM0 13h2v1h-2zM5 13h1v1h-1zM37 13h2v1h-2zM45 13h2v1h-2zM0 14h2v1h-2zM6 14h1v1h-1zM37 14h2v1h-2zM45 14h2v1h-2zM0 15h2v1h-2zM7 15h1v1h-1zM37 15h2v1h-2zM45 15h2v1h-2zM0 16h2v1h-2zM8 16h1v1h-1zM37 16h2v1h-2zM45 16h2v1h-2zM0 17h2v1h-2zM9 17h1v1h-1zM37 17h2v1h-2zM45 17h2v1h-2zM0 18h2v1h-2zM9 18h1v1h-1zM37 18h2v1h-2zM45 18h2v1h-2zM0 19h2v1h-2zM9 19h1v1h-1zM39 19h1v1h-1zM45 19h2v1h-2zM0 20h2v1h-2zM9 20h1v1h-1zM40 20h1v1h-1zM45 20h2v1h-2zM0 21h2v1h-2zM9 21h1v1h-1zM40 21h2v1h-2zM45 21h2v1h-2zM0 22h2v1h-2zM9 22h1v1h-1zM41 22h2v1h-2zM45 22h2v1h-2zM0 23h2v1h-2zM9 23h1v1h-1zM42 23h2v1h-2zM45 23h2v1h-2zM0 24h2v1h-2zM9 24h1v1h-1zM43 24h4v1h-4zM0 25h2v1h-2zM9 25h8v1h-8zM44 25h2v1h-2zM0 26h2v1h-2zM16 26h2v1h-2zM0 27h2v1h-2zM17 27h2v1h-2zM0 28h2v1h-2zM18 28h1v1h-1zM0 29h2v1h-2zM19 29h1v1h-1zM0 30h2v1h-2zM20 30h1v1h-1zM0 31h3v1h-3zM21 31h1v1h-1zM2 32h2v1h-2zM21 32h2v1h-2zM3 33h2v1h-2zM21 33h2v1h-2zM4 34h19v1h-19zM4 35h19v1h-19z" />
-          <path fill="#401F95" d="M7 32h3v1h-3zM5 36h17v1h-17z" />
-          <path fill="#5523D7" d="M40 17h1v1h-1zM40 18h2v1h-2zM44 18h1v1h-1zM40 19h5v1h-5zM41 20h4v1h-4zM42 21h3v1h-3zM43 22h2v1h-2zM5 23h3v1h-3zM44 23h1v1h-1zM3 24h2v1h-2zM3 25h6v1h-6zM3 26h6v1h-6zM3 27h14v1h-14zM3 28h14v1h-14zM3 29h14v1h-14zM3 30h15v1h-15zM4 31h15v1h-15zM5 32h2v1h-2zM10 32h11v1h-11z" />
-          <path fill="#7737F2" d="M35 4h1v1h-1zM30 5h6v1h-6zM42 5h1v1h-1zM44 5h1v1h-1zM31 6h5v1h-5zM40 6h5v1h-5zM40 7h5v1h-5zM40 8h5v1h-5zM40 9h5v1h-5zM40 10h5v1h-5zM40 11h5v1h-5zM40 12h5v1h-5zM40 13h5v1h-5zM40 14h5v1h-5zM40 15h5v1h-5zM40 16h5v1h-5zM3 17h1v1h-1zM5 17h1v1h-1zM41 17h4v1h-4zM3 18h3v1h-3zM8 18h1v1h-1zM42 18h2v1h-2zM3 19h6v1h-6zM3 20h6v1h-6zM3 21h6v1h-6zM3 22h6v1h-6zM3 23h2v1h-2zM8 23h1v1h-1zM5 24h4v1h-4zM17 28h1v1h-1zM17 29h2v1h-2zM18 30h2v1h-2zM19 31h2v1h-2z" />
-          <path fill="#9E54EF" d="M28 2h15v1h-15zM28 3h16v1h-16zM29 4h6v1h-6zM36 4h8v1h-8zM36 5h6v1h-6zM43 5h1v1h-1zM36 6h4v1h-4zM39 7h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM3 14h2v1h-2zM3 15h3v1h-3zM3 16h4v1h-4zM4 17h1v1h-1zM6 17h1v1h-1zM6 18h2v1h-2z" />
-          <path fill="#CDA0FA" d="M28 1h15v1h-15zM43 2h1v1h-1zM44 3h1v1h-1zM44 4h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM5 14h1v1h-1zM6 15h1v1h-1zM7 16h1v1h-1zM7 17h2v1h-2zM9 26h7v1h-7z" />
-          <path fill="#FEF207" d="M27 2h1v1h-1zM27 3h1v1h-1zM28 4h1v1h-1zM29 5h1v1h-1zM30 6h1v1h-1zM31 7h8v1h-8zM39 8h1v1h-1zM39 9h1v1h-1zM39 10h1v1h-1zM2 11h1v1h-1zM39 11h1v1h-1zM2 12h1v1h-1zM39 12h1v1h-1zM2 13h1v1h-1zM39 13h1v1h-1zM2 14h1v1h-1zM39 14h1v1h-1zM2 15h1v1h-1zM39 15h1v1h-1zM2 16h1v1h-1zM39 16h1v1h-1zM2 17h1v1h-1zM39 17h1v1h-1zM2 18h1v1h-1zM39 18h1v1h-1zM2 19h1v1h-1zM2 20h1v1h-1zM2 21h1v1h-1zM2 22h1v1h-1zM2 23h1v1h-1zM2 24h1v1h-1zM2 25h1v1h-1zM2 26h1v1h-1zM2 27h1v1h-1zM2 28h1v1h-1zM2 29h1v1h-1zM2 30h1v1h-1zM3 31h1v1h-1zM4 32h1v1h-1zM5 33h16v1h-16z" />
+          <svg viewBox="0 0 696 549" focusable="false">
+            <path fill="#000000" d="M1 122L0 461L71 548L315 548L224 427L109 427L107 425L108 249L8 127Z M390 0L470 110L586 111L585 318L686 443L695 449L695 80L628 1Z" />
+            <!-- Sombra tenue de la diagonal: deja ver la forma que falta por rellenar -->
+            <path fill="#000000" fill-opacity="0.12" d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z" />
           </svg>
-          <svg class="carga__diagonal" id="carga-diagonal" viewBox="0 0 47 37" shape-rendering="crispEdges" focusable="false">
-          <path fill="#000000" d="M1 0h16v1h-16zM1 1h2v1h-2zM16 1h2v1h-2zM1 2h2v1h-2zM18 2h1v1h-1zM1 3h2v1h-2zM18 3h2v1h-2zM3 4h1v1h-1zM19 4h1v1h-1zM4 5h1v1h-1zM20 5h1v1h-1zM5 6h1v1h-1zM21 6h1v1h-1zM6 7h1v1h-1zM22 7h1v1h-1zM6 8h1v1h-1zM23 8h1v1h-1zM7 9h1v1h-1zM23 9h2v1h-2zM8 10h2v1h-2zM25 10h1v1h-1zM10 11h1v1h-1zM25 11h2v1h-2zM26 12h2v1h-2zM11 13h1v1h-1zM27 13h1v1h-1zM12 14h1v1h-1zM28 14h1v1h-1zM13 15h1v1h-1zM29 15h1v1h-1zM14 16h1v1h-1zM30 16h1v1h-1zM14 17h2v1h-2zM31 17h1v1h-1zM15 18h2v1h-2zM32 18h1v1h-1zM17 19h1v1h-1zM33 19h1v1h-1zM18 20h1v1h-1zM34 20h1v1h-1zM18 21h1v1h-1zM35 21h1v1h-1zM19 22h1v1h-1zM35 22h1v1h-1zM20 23h1v1h-1zM36 23h1v1h-1zM21 24h1v1h-1zM37 24h2v1h-2zM22 25h1v1h-1zM38 25h2v1h-2zM23 26h1v1h-1zM40 26h1v1h-1zM24 27h1v1h-1zM40 27h2v1h-2zM25 28h1v1h-1zM41 28h1v1h-1zM25 29h1v1h-1zM42 29h1v1h-1zM26 30h1v1h-1zM43 30h1v1h-1zM27 31h1v1h-1zM43 31h2v1h-2zM28 32h1v1h-1zM45 32h1v1h-1zM29 33h1v1h-1zM45 33h2v1h-2zM30 34h17v1h-17zM30 35h17v1h-17z" />
-          <path fill="#401F95" d="M30 29h1v1h-1zM32 29h4v1h-4zM28 30h1v1h-1zM30 30h9v1h-9zM29 31h10v1h-10zM41 31h1v1h-1zM30 32h14v1h-14zM31 36h15v1h-15z" />
-          <path fill="#5523D7" d="M18 18h2v1h-2zM19 19h1v1h-1zM21 19h3v1h-3zM25 19h2v1h-2zM20 20h5v1h-5zM27 20h1v1h-1zM29 20h1v1h-1zM21 21h7v1h-7zM29 21h1v1h-1zM32 21h2v1h-2zM21 22h7v1h-7zM29 22h1v1h-1zM32 22h2v1h-2zM22 23h14v1h-14zM23 24h14v1h-14zM24 25h14v1h-14zM25 26h15v1h-15zM26 27h14v1h-14zM27 28h14v1h-14zM28 29h2v1h-2zM31 29h1v1h-1zM36 29h6v1h-6zM29 30h1v1h-1zM39 30h4v1h-4zM39 31h2v1h-2zM42 31h1v1h-1zM44 32h1v1h-1z" />
-          <path fill="#7737F2" d="M7 6h1v1h-1zM12 6h1v1h-1zM17 6h3v1h-3zM8 7h5v1h-5zM19 7h2v1h-2zM9 8h4v1h-4zM22 8h1v1h-1zM10 9h3v1h-3zM11 10h2v1h-2zM12 11h6v1h-6zM19 11h4v1h-4zM13 12h13v1h-13zM13 13h14v1h-14zM14 14h13v1h-13zM16 15h13v1h-13zM17 16h13v1h-13zM17 17h14v1h-14zM20 18h12v1h-12zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h6v1h-6zM25 20h2v1h-2zM28 20h1v1h-1zM30 20h4v1h-4zM28 21h1v1h-1zM30 21h2v1h-2zM34 21h1v1h-1zM28 22h1v1h-1zM30 22h2v1h-2zM34 22h1v1h-1z" />
-          <path fill="#9E54EF" d="M4 2h14v1h-14zM4 3h14v1h-14zM5 4h14v1h-14zM6 5h14v1h-14zM8 6h4v1h-4zM13 6h4v1h-4zM20 6h1v1h-1zM13 7h6v1h-6zM21 7h1v1h-1zM13 8h9v1h-9zM13 9h10v1h-10zM13 10h12v1h-12zM18 11h1v1h-1zM23 11h2v1h-2zM27 14h1v1h-1zM31 33h14v1h-14z" />
-          <path fill="#CDA0FA" d="M4 1h12v1h-12z" />
-          <path fill="#FEF207" d="M3 2h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1zM7 8h2v1h-2zM8 9h2v1h-2zM10 10h1v1h-1zM11 11h1v1h-1zM11 12h2v1h-2zM12 13h1v1h-1zM13 14h1v1h-1zM14 15h2v1h-2zM15 16h2v1h-2zM16 17h1v1h-1zM17 18h1v1h-1zM18 19h1v1h-1zM19 20h1v1h-1zM19 21h2v1h-2zM20 22h1v1h-1zM21 23h1v1h-1zM22 24h1v1h-1zM23 25h1v1h-1zM24 26h1v1h-1zM25 27h1v1h-1zM26 28h1v1h-1zM26 29h2v1h-2zM27 30h1v1h-1zM28 31h1v1h-1zM29 32h1v1h-1zM30 33h1v1h-1z" />
+          <svg class="carga__diagonal" id="carga-diagonal" viewBox="0 0 696 549" focusable="false">
+            <path fill="#000000" d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z" />
           </svg>
         </div>
         <span class="carga__nombre" aria-hidden="true">NEAL.PE</span>
@@ -99,10 +90,59 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     const temporizadores: number[] = [];
     let terminada = false;
 
+    // Relleno de la diagonal a lo largo de su eje (de arriba-izq. a abajo-der.).
+    // Medidas en unidades del viewBox (696×549): el corte es perpendicular a la diagonal.
+    const W = 696, H = 549;
+    const ox0 = 2, dx = 431, dy = 548; // origen y dirección de la diagonal
+    const largo = 1.2235; // proyección máxima de la forma sobre la dirección
+    const nd = Math.hypot(dx, dy);
+    const ux = dx / nd, uy = dy / nd; // a lo largo
+    const px = -uy, py = ux; // perpendicular
+    const rellenar = (k: number) => {
+      const t = k * largo;
+      const cx = ox0 + dx * t, cy = dy * t;
+      const L = 2000;
+      const pt = (x: number, y: number) => `${(x / W) * 100}% ${(y / H) * 100}%`;
+      diagonal.style.clipPath = `polygon(${[
+        pt(cx + px * L, cy + py * L),
+        pt(cx - px * L, cy - py * L),
+        pt(cx - px * L - ux * L, cy - py * L - uy * L),
+        pt(cx + px * L - ux * L, cy + py * L - uy * L),
+      ].join(",")})`;
+    };
+    rellenar(0);
+
+    // Parte la cortina con la misma inclinación que la diagonal del logo,
+    // pasando por el centro del logo, y calcula cuánto debe separarse cada mitad.
+    const cortar = () => {
+      const W = innerWidth, H = innerHeight;
+      const l = logo.getBoundingClientRect();
+      const cx = l.left + l.width / 2, cy = l.top + l.height / 2;
+      const s = dx / dy; // avance horizontal por cada px de bajada
+      // La línea y las mitades se prolongan muy fuera de la pantalla para que,
+      // al separarse, nunca asomen sus bordes exteriores
+      const lejos = 3 * (W + H);
+      const yA = cy - lejos, yB = cy + lejos;
+      const xA = cx + (yA - cy) * s, xB = cx + (yB - cy) * s;
+      // Cada mitad se agranda "lejos" px por lado (el fondo solo pinta su caja);
+      // los puntos del polígono se desplazan en esa misma cantidad
+      const poli = (pts: number[][]) =>
+        `polygon(${pts.map(([x, y]) => `${x + lejos}px ${y + lejos}px`).join(",")})`;
+      const [ci, cd] = [...carga.querySelectorAll<HTMLElement>(".carga__cortina span")];
+      for (const m of [ci, cd]) m.style.inset = `${-lejos}px`;
+      ci.style.clipPath = poli([[xA - lejos, yA], [xA, yA], [xB, yB], [xB - lejos, yB]]);
+      cd.style.clipPath = poli([[xA, yA], [xA + lejos, yA], [xB + lejos, yB], [xB, yB]]);
+      // Se separan en perpendicular al corte, lo justo para salir de la pantalla
+      const D = Math.hypot(W, H);
+      carga.style.setProperty("--mx", `${(dy / nd) * D}px`);
+      carga.style.setProperty("--my", `${(-dx / nd) * D}px`);
+    };
+
     const terminar = () => {
       if (terminada) return;
       terminada = true;
       temporizadores.forEach(clearTimeout);
+      cortar();
       // Al salir, el hero retoma su animación mientras la cortina se abre
       html.classList.remove("cargando");
       html.classList.add("carga-saliendo");
@@ -130,9 +170,8 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
           temporizadores.push(
             window.setTimeout(() => {
               b.classList.add("on");
-              // La diagonal se recorta de izquierda a derecha (de la columna 1 a la 47 de 47)
               const k = (i + 1) / bloques.length;
-              diagonal.style.setProperty("--corte", `${(1 + 46 * k) / 47 * 100}%`);
+              rellenar(k);
               porcentaje.textContent = `${Math.round(k * 100)}%`;
               // El cursor de la marca empuja la barra: avanza un bloque por salto
               pista.style.setProperty("--avance", String(k));
@@ -168,19 +207,22 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     overflow: hidden;
   }
 
-  /* Cortina: dos mitades crema que se abren por el centro al salir */
+  /* Cortina: dos mitades crema partidas en diagonal (el script fija el corte al salir).
+     El borde va en el contenedor (filter) porque el clip-path del hijo lo recortaría. */
   .carga__cortina {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
+    inset: 0;
+  }
+  .carga__cortina span {
+    position: absolute;
+    inset: 0;
     background: var(--lienzo);
   }
-  .carga__cortina--i {
-    left: 0;
+  .carga__cortina--i span {
+    clip-path: inset(0 50% 0 0);
   }
-  .carga__cortina--d {
-    right: 0;
+  .carga__cortina--d span {
+    clip-path: inset(0 0 0 50%);
   }
 
   .carga__ventana {
@@ -263,11 +305,11 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     font-variant-ligatures: none;
   }
 
-  /* Logo pequeño, al lado del nombre (como en la barra superior) */
+  /* Logo al lado del nombre; algo más grande que en la barra para que se note el relleno */
   .carga__logo {
     position: relative;
-    width: 70px;
-    height: 55px;
+    width: 90px;
+    height: 71px;
   }
   .carga__logo svg {
     position: absolute;
@@ -275,14 +317,15 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     width: 100%;
     height: 100%;
   }
+  /* Oculta hasta que el script empieza a rellenarla */
   .carga__diagonal {
-    clip-path: inset(0 0 0 var(--corte, 0%));
+    clip-path: inset(0 0 0 100%);
   }
 
   @media (max-width: 480px) {
     .carga__logo {
-      width: 58px;
-      height: 46px;
+      width: 72px;
+      height: 57px;
     }
     .carga__marca {
       gap: 12px;
@@ -373,12 +416,14 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     .carga.sale .carga__cortina {
       animation: carga-cortina 300ms steps(5, jump-end) both;
     }
+    .carga.sale .carga__cortina {
+      filter: drop-shadow(2px 0 0 var(--linea)) drop-shadow(-2px 0 0 var(--linea))
+        drop-shadow(0 2px 0 var(--linea)) drop-shadow(0 -2px 0 var(--linea));
+    }
     .carga.sale .carga__cortina--i {
-      border-right: 2px solid var(--linea);
       --sentido: -1;
     }
     .carga.sale .carga__cortina--d {
-      border-left: 2px solid var(--linea);
       --sentido: 1;
     }
   }
@@ -410,7 +455,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   }
   @keyframes carga-cortina {
     to {
-      transform: translateX(calc(101% * var(--sentido)));
+      transform: translate(calc(var(--mx, 0px) * var(--sentido)), calc(var(--my, 0px) * var(--sentido)));
     }
   }
 
