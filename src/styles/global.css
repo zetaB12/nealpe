@@ -1,3 +1,25 @@
+/* Fuente provisional con las medidas de Manrope: si Manrope tarda, el texto se muestra en Arial
+   ajustada a su mismo ancho y alto, así al cambiar de fuente nada se mueve.
+   Valores calculados con las métricas reales de Manrope (latin 500/700) y Arial. */
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 104.68%;
+  ascent-override: 101.83%;
+  descent-override: 28.66%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.43%;
+  ascent-override: 106.14%;
+  descent-override: 29.87%;
+  line-gap-override: 0%;
+}
+
 :root {
   --crema: #fcf5ee;
   --negro: #000000;
@@ -16,7 +38,7 @@
   /* Fijos en los dos temas: texto negro sobre amarillo y sobre las tarjetas pastel; crema sobre morado oscuro */
 
   --fuente-titulo: "Pixelify Sans", system-ui, sans-serif;
-  --fuente-texto: "Manrope", system-ui, sans-serif;
+  --fuente-texto: "Manrope", "Manrope Fallback", system-ui, sans-serif;
 
   --ancho: 1100px;
   --margen: 24px;

@@ -4,6 +4,10 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/700.css";
 import "../styles/global.css";
 import pixelify700 from "@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2?url";
+// Manrope es la fuente de casi todo el texto: se pide al principio (preload) para que llegue
+// junto con el CSS y no después, que es lo que hacía ver la fuente del sistema un instante.
+import manrope500 from "@fontsource/manrope/files/manrope-latin-500-normal.woff2?url";
+import manrope700 from "@fontsource/manrope/files/manrope-latin-700-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -24,6 +28,8 @@ const imagen = new URL("/og.png", Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonica} />
     <link rel="preload" href={pixelify700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope700} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
