@@ -5,8 +5,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
 <!--
   Pantalla de carga. Solo se ve la primera vez por visita (la decide el script de Base.astro).
-  El logo viene de public/logo.svg separado en dos piezas: los lados y la diagonal "\".
-  La diagonal se rellena a lo largo de su inclinación al ritmo de la barra: al 100% el logo queda completo.
+  El logo es el mismo de public/logo.svg, completo y quieto.
 -->
 <!-- Clase "carga--libre": muestra la carga sin el marco de ventana. Quitarla para volver a la ventana retro. -->
 <div class="carga carga--libre" id="carga" role="status" aria-label="Cargando">
@@ -39,19 +38,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
               fill="#000000"
               d="M1 122L0 461L71 548L315 548L224 427L109 427L107 425L108 249L8 127Z M390 0L470 110L586 111L585 318L686 443L695 449L695 80L628 1Z"
             />
-            <!-- Sombra tenue de la diagonal: deja ver la forma que falta por rellenar -->
-            <path
-              fill="#000000"
-              fill-opacity="0.12"
-              d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z"
-            />
-          </svg>
-          <svg
-            class="carga__diagonal"
-            id="carga-diagonal"
-            viewBox="0 0 696 549"
-            focusable="false"
-          >
             <path
               fill="#000000"
               d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z"
@@ -103,7 +89,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     const bloques = [
       ...document.querySelectorAll<HTMLElement>('#carga-bloques i')
     ];
-    const diagonal = document.getElementById('carga-diagonal')!;
     const logo = document.getElementById('carga-logo')!;
     const mensaje = document.getElementById('carga-mensaje')!;
     const porcentaje = document.getElementById('carga-porcentaje')!;
@@ -114,34 +99,10 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     const temporizadores: number[] = [];
     let terminada = false;
 
-    // Relleno de la diagonal a lo largo de su eje (de arriba-izq. a abajo-der.).
-    // Medidas en unidades del viewBox (696×549): el corte es perpendicular a la diagonal.
-    const W = 696,
-      H = 549;
-    const ox0 = 2,
-      dx = 431,
-      dy = 548; // origen y dirección de la diagonal
-    const largo = 1.2235; // proyección máxima de la forma sobre la dirección
+    // Inclinación de la diagonal del logo (viewBox 696×549): la usa la cortina al salir
+    const dx = 431,
+      dy = 548;
     const nd = Math.hypot(dx, dy);
-    const ux = dx / nd,
-      uy = dy / nd; // a lo largo
-    const px = -uy,
-      py = ux; // perpendicular
-    const rellenar = (k: number) => {
-      const t = k * largo;
-      const cx = ox0 + dx * t,
-        cy = dy * t;
-      const L = 2000;
-      const pt = (x: number, y: number) =>
-        `${(x / W) * 100}% ${(y / H) * 100}%`;
-      diagonal.style.clipPath = `polygon(${[
-        pt(cx + px * L, cy + py * L),
-        pt(cx - px * L, cy - py * L),
-        pt(cx - px * L - ux * L, cy - py * L - uy * L),
-        pt(cx + px * L - ux * L, cy + py * L - uy * L)
-      ].join(',')})`;
-    };
-    rellenar(0);
 
     // Parte la cortina con la misma inclinación que la diagonal del logo,
     // pasando por el centro del logo, y calcula cuánto debe separarse cada mitad.
@@ -203,22 +164,11 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
     temporizadores.push(
       window.setTimeout(() => {
-        // Cada bloque nace en la diagonal del logo y viaja hasta su lugar en la barra
-        const l = logo.getBoundingClientRect();
-        const ox = l.left + l.width / 2;
-        const oy = l.top + l.height * 0.6;
-        bloques.forEach((b) => {
-          const r = b.getBoundingClientRect();
-          b.style.setProperty('--dx', `${ox - (r.left + r.width / 2)}px`);
-          b.style.setProperty('--dy', `${oy - (r.top + r.height / 2)}px`);
-        });
-
         bloques.forEach((b, i) => {
           temporizadores.push(
             window.setTimeout(() => {
               b.classList.add('on');
               const k = (i + 1) / bloques.length;
-              rellenar(k);
               porcentaje.textContent = `${Math.round(k * 100)}%`;
               // El cursor de la marca empuja la barra: avanza un bloque por salto
               pista.style.setProperty('--avance', String(k));
@@ -273,7 +223,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
   .carga__ventana {
     position: relative;
-    width: min(280px, 100%);
+    width: min(320px, 100%);
     background: var(--superficie);
     border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
@@ -364,10 +314,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     width: 100%;
     height: 100%;
   }
-  /* Oculta hasta que el script empieza a rellenarla */
-  .carga__diagonal {
-    clip-path: inset(0 0 0 100%);
-  }
 
   @media (max-width: 480px) {
     .carga__logo {
@@ -455,9 +401,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     .carga__cursor {
       transition: left 75ms steps(2, jump-end);
     }
-    .carga__bloques i.on {
-      animation: carga-sale 150ms steps(3, jump-start) both;
-    }
     .carga.sale .carga__ventana {
       animation: carga-cierra 200ms steps(4, jump-end) both;
     }
@@ -484,16 +427,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     to {
       opacity: 1;
       transform: scale(1);
-    }
-  }
-  @keyframes carga-sale {
-    from {
-      opacity: 0;
-      transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.4);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0) scale(1);
     }
   }
   @keyframes carga-cierra {
