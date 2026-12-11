@@ -137,7 +137,7 @@ const proyectos = [
                   <div class="proyecto__pie">
                     <div>
                       <h3>
-                        {numero}<span class="nombre-largo"> / {nombre}</span>
+                        {numero} / {nombre}
                       </h3>
                       <p class="proyecto__etiquetas">{etiquetas.join(' · ')}</p>
                     </div>
@@ -225,6 +225,10 @@ const proyectos = [
       vista.title = texto;
       pista.scrollLeft = 0;
       actualizar();
+    });
+    // En celular no existe la vista de 4: si el ancho baja (o se gira el equipo) se vuelve al carrusel
+    matchMedia('(max-width: 640px)').addEventListener('change', (e) => {
+      if (e.matches && seccion.dataset.vista === 'cuadricula') vista.click();
     });
     const ir = (dir: number) =>
       pista.scrollBy({ left: dir * paso(), behavior: 'smooth' });
@@ -326,7 +330,7 @@ const proyectos = [
     align-items: flex-start;
     justify-content: flex-end;
     gap: 16px;
-    min-height: 150px;
+    min-height: 180px; /* misma altura que las tarjetas grandes */
     padding: 16px;
   }
   [data-vista="cuadricula"] .proyecto__nombre {
@@ -341,6 +345,8 @@ const proyectos = [
     height: 40px;
   }
   [data-vista="cuadricula"] .proyecto__pie {
+    flex: 1;
+    min-height: 88px; /* igual que las tarjetas grandes: todas miden lo mismo aunque el texto cambie */
     padding: 12px 16px 14px;
     align-items: flex-start;
   }
@@ -348,6 +354,11 @@ const proyectos = [
     font-size: 14px;
   }
   [data-vista="cuadricula"] .proyecto__etiquetas {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
     font-size: 13px;
   }
   [data-vista="cuadricula"] .proyecto__flecha {
@@ -361,15 +372,16 @@ const proyectos = [
       flex-basis: calc((100% - 30px) / 4);
     }
     [data-vista="cuadricula"] .proyecto__portada {
-      min-height: 130px;
       padding: 12px;
     }
     [data-vista="cuadricula"] .proyecto__nombre {
       font-size: 17px;
     }
-    [data-vista="cuadricula"] .proyecto__rubro,
-    [data-vista="cuadricula"] .proyecto__etiquetas {
+    [data-vista="cuadricula"] .proyecto__rubro {
       display: none;
+    }
+    [data-vista="cuadricula"] .proyecto__pie {
+      padding: 10px 12px 12px;
     }
   }
 
@@ -612,36 +624,9 @@ const proyectos = [
     .cabecera {
       margin-bottom: 32px;
     }
-    /* Las 4 juntas en celular: icono y número (los nombres no caben a este ancho) */
-    [data-vista="cuadricula"] .tarjetas {
-      gap: 8px;
-    }
-    [data-vista="cuadricula"] .tarjetas li {
-      flex-basis: calc((100% - 24px) / 4);
-    }
-    [data-vista="cuadricula"] .proyecto__portada {
-      align-items: center;
-      justify-content: center;
-      min-height: 84px;
-      padding: 8px;
-    }
-    [data-vista="cuadricula"] .proyecto__portada > div:first-child {
-      display: none;
-    }
-    [data-vista="cuadricula"] .proyecto__icono {
-      width: 34px;
-      height: 34px;
-    }
-    [data-vista="cuadricula"] .proyecto__pie {
-      justify-content: center;
-      padding: 8px 4px;
-    }
-    [data-vista="cuadricula"] .proyecto h3 {
-      font-size: 15px;
-      text-align: center;
-    }
-    [data-vista="cuadricula"] .proyecto h3 .nombre-largo {
-      display: none;
+    /* En celular no hay vista de 4: el botón se oculta (ver .vista) */
+    .vista {
+      display: none !important;
     }
     .proyecto__portada {
       min-height: 140px;
