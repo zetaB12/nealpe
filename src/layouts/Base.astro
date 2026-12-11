@@ -88,6 +88,38 @@ const imagen = new URL("/og.png", Astro.site);
         { rootMargin: "0px 0px -8% 0px" },
       );
       aparecer.forEach((el) => observador.observe(el));
+
+      // Saludo de la manito 👋: al hacer clic vuelve a saludar.
+      // Las marcadas con .mano--al-ver también saludan solas la primera vez que se ven.
+      const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+      const saludar = (mano: HTMLElement, retraso = 0) => {
+        if (quieto.matches) return;
+        mano.animate(
+          [
+            { transform: "rotate(0)" },
+            { transform: "rotate(18deg)", offset: 0.2 },
+            { transform: "rotate(-8deg)", offset: 0.4 },
+            { transform: "rotate(18deg)", offset: 0.6 },
+            { transform: "rotate(-8deg)", offset: 0.8 },
+            { transform: "rotate(0)" },
+          ],
+          { duration: 900, easing: "ease-in-out", delay: retraso },
+        );
+      };
+      document.querySelectorAll<HTMLElement>(".mano").forEach((mano) => {
+        mano.addEventListener("click", () => saludar(mano));
+      });
+      const alVer = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((e) => {
+            if (!e.isIntersecting) return;
+            saludar(e.target as HTMLElement, 200);
+            alVer.unobserve(e.target);
+          });
+        },
+        { rootMargin: "0px 0px -15% 0px" },
+      );
+      document.querySelectorAll(".mano--al-ver").forEach((m) => alVer.observe(m));
     </script>
   </body>
 </html>
