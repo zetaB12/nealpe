@@ -81,14 +81,6 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
           <i></i>
           <i></i>
           <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
         </div>
         <Cursor class="carga__cursor" id="carga-cursor" />
       </div>
@@ -117,7 +109,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     const porcentaje = document.getElementById('carga-porcentaje')!;
     const cursor = document.getElementById('carga-cursor')!;
     const pista = cursor.parentElement!;
-    const paso = 50; // ms entre bloque y bloque: 24 bloques ≈ 1,2 s
+    const paso = 75; // ms entre bloque y bloque: 16 bloques ≈ 1,2 s
     const inicio = 220; // deja que la ventana termine de abrirse
     const temporizadores: number[] = [];
     let terminada = false;
@@ -281,7 +273,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
   .carga__ventana {
     position: relative;
-    width: min(360px, 100%);
+    width: min(280px, 100%);
     background: var(--superficie);
     border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
@@ -349,21 +341,22 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
   }
   .carga__nombre {
     font-family: var(--fuente-titulo);
     font-weight: 700;
-    font-size: 34px;
+    font-size: 30px;
     line-height: 1;
     font-variant-ligatures: none;
   }
 
-  /* Logo al lado del nombre; algo más grande que en la barra para que se note el relleno */
+  /* Logo al lado del nombre: ~1,3× el de la barra superior y ~2× la altura del texto,
+     para que la marca firme sin quitarle protagonismo a la barra de progreso */
   .carga__logo {
     position: relative;
-    width: 90px;
-    height: 71px;
+    width: 56px;
+    height: 44px;
   }
   .carga__logo svg {
     position: absolute;
@@ -378,14 +371,14 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
   @media (max-width: 480px) {
     .carga__logo {
-      width: 72px;
-      height: 57px;
+      width: 51px;
+      height: 40px;
     }
     .carga__marca {
-      gap: 12px;
+      gap: 10px;
     }
     .carga__nombre {
-      font-size: 28px;
+      font-size: 27px;
     }
   }
 
@@ -431,7 +424,8 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     flex: 1;
     display: block;
   }
-  /* Barrita pixel: contorno negro, brillo arriba-izquierda y sombra abajo-derecha */
+  /* Barrita pixel: contorno negro, brillo arriba-izquierda y sombra abajo-derecha.
+     Necesita ~12 px de ancho para leerse como pixel art: por eso son 16 en 280 px. */
   .carga__bloques i.on {
     background: var(--amarillo);
     box-shadow:
@@ -459,7 +453,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
       animation: carga-abre 200ms steps(4, jump-start) both;
     }
     .carga__cursor {
-      transition: left 50ms steps(2, jump-end);
+      transition: left 75ms steps(2, jump-end);
     }
     .carga__bloques i.on {
       animation: carga-sale 150ms steps(3, jump-start) both;
