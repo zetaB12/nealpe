@@ -1,6 +1,6 @@
 ---
-import Codigo from "@phosphor-icons/core/bold/code-bold.svg";
-import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
+import Codigo from '@phosphor-icons/core/bold/code-bold.svg';
+import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 ---
 
 <!--
@@ -11,8 +11,12 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 <!-- Clase "carga--libre": muestra la carga sin el marco de ventana. Quitarla para volver a la ventana retro. -->
 <div class="carga carga--libre" id="carga" role="status" aria-label="Cargando">
   <!-- Cortina: dos mitades partidas por la prolongación de la diagonal del logo -->
-  <div class="carga__cortina carga__cortina--i" aria-hidden="true"><span></span></div>
-  <div class="carga__cortina carga__cortina--d" aria-hidden="true"><span></span></div>
+  <div class="carga__cortina carga__cortina--i" aria-hidden="true">
+    <span></span>
+  </div>
+  <div class="carga__cortina carga__cortina--d" aria-hidden="true">
+    <span></span>
+  </div>
 
   <div class="carga__ventana">
     <div class="carga__barra">
@@ -20,22 +24,43 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
         <Codigo aria-hidden="true" />
         cargando
       </span>
-      <span class="carga__controles" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="carga__controles" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
     </div>
 
     <div class="carga__cuerpo">
       <div class="carga__marca" id="carga-marca">
         <div class="carga__logo" id="carga-logo" aria-hidden="true">
           <svg viewBox="0 0 696 549" focusable="false">
-            <path fill="#000000" d="M1 122L0 461L71 548L315 548L224 427L109 427L107 425L108 249L8 127Z M390 0L470 110L586 111L585 318L686 443L695 449L695 80L628 1Z" />
+            <path
+              fill="#000000"
+              d="M1 122L0 461L71 548L315 548L224 427L109 427L107 425L108 249L8 127Z M390 0L470 110L586 111L585 318L686 443L695 449L695 80L628 1Z"
+            />
             <!-- Sombra tenue de la diagonal: deja ver la forma que falta por rellenar -->
-            <path fill="#000000" fill-opacity="0.12" d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z" />
+            <path
+              fill="#000000"
+              fill-opacity="0.12"
+              d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z"
+            />
           </svg>
-          <svg class="carga__diagonal" id="carga-diagonal" viewBox="0 0 696 549" focusable="false">
-            <path fill="#000000" d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z" />
+          <svg
+            class="carga__diagonal"
+            id="carga-diagonal"
+            viewBox="0 0 696 549"
+            focusable="false"
+          >
+            <path
+              fill="#000000"
+              d="M2 0L105 128L427 542L438 548L685 548L256 7L244 0Z"
+            />
           </svg>
         </div>
-        <span class="carga__nombre" aria-hidden="true">NEAL.PE</span>
+        <span class="carga__nombre" aria-hidden="true">
+          NEAL.PE
+        </span>
       </div>
 
       <div class="carga__pista" aria-hidden="true">
@@ -70,7 +95,9 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 
       <div class="carga__texto">
         <span id="carga-mensaje">Cargando…</span>
-        <span id="carga-porcentaje" aria-hidden="true">0%</span>
+        <span id="carga-porcentaje" aria-hidden="true">
+          0%
+        </span>
       </div>
     </div>
   </div>
@@ -78,15 +105,17 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 
 <script>
   const html = document.documentElement;
-  const carga = document.getElementById("carga");
+  const carga = document.getElementById('carga');
 
-  if (carga && html.classList.contains("cargando")) {
-    const bloques = [...document.querySelectorAll<HTMLElement>("#carga-bloques i")];
-    const diagonal = document.getElementById("carga-diagonal")!;
-    const logo = document.getElementById("carga-logo")!;
-    const mensaje = document.getElementById("carga-mensaje")!;
-    const porcentaje = document.getElementById("carga-porcentaje")!;
-    const cursor = document.getElementById("carga-cursor")!;
+  if (carga && html.classList.contains('cargando')) {
+    const bloques = [
+      ...document.querySelectorAll<HTMLElement>('#carga-bloques i')
+    ];
+    const diagonal = document.getElementById('carga-diagonal')!;
+    const logo = document.getElementById('carga-logo')!;
+    const mensaje = document.getElementById('carga-mensaje')!;
+    const porcentaje = document.getElementById('carga-porcentaje')!;
+    const cursor = document.getElementById('carga-cursor')!;
     const pista = cursor.parentElement!;
     const paso = 50; // ms entre bloque y bloque: 24 bloques ≈ 1,2 s
     const inicio = 220; // deja que la ventana termine de abrirse
@@ -95,50 +124,73 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 
     // Relleno de la diagonal a lo largo de su eje (de arriba-izq. a abajo-der.).
     // Medidas en unidades del viewBox (696×549): el corte es perpendicular a la diagonal.
-    const W = 696, H = 549;
-    const ox0 = 2, dx = 431, dy = 548; // origen y dirección de la diagonal
+    const W = 696,
+      H = 549;
+    const ox0 = 2,
+      dx = 431,
+      dy = 548; // origen y dirección de la diagonal
     const largo = 1.2235; // proyección máxima de la forma sobre la dirección
     const nd = Math.hypot(dx, dy);
-    const ux = dx / nd, uy = dy / nd; // a lo largo
-    const px = -uy, py = ux; // perpendicular
+    const ux = dx / nd,
+      uy = dy / nd; // a lo largo
+    const px = -uy,
+      py = ux; // perpendicular
     const rellenar = (k: number) => {
       const t = k * largo;
-      const cx = ox0 + dx * t, cy = dy * t;
+      const cx = ox0 + dx * t,
+        cy = dy * t;
       const L = 2000;
-      const pt = (x: number, y: number) => `${(x / W) * 100}% ${(y / H) * 100}%`;
+      const pt = (x: number, y: number) =>
+        `${(x / W) * 100}% ${(y / H) * 100}%`;
       diagonal.style.clipPath = `polygon(${[
         pt(cx + px * L, cy + py * L),
         pt(cx - px * L, cy - py * L),
         pt(cx - px * L - ux * L, cy - py * L - uy * L),
-        pt(cx + px * L - ux * L, cy + py * L - uy * L),
-      ].join(",")})`;
+        pt(cx + px * L - ux * L, cy + py * L - uy * L)
+      ].join(',')})`;
     };
     rellenar(0);
 
     // Parte la cortina con la misma inclinación que la diagonal del logo,
     // pasando por el centro del logo, y calcula cuánto debe separarse cada mitad.
     const cortar = () => {
-      const W = innerWidth, H = innerHeight;
+      const W = innerWidth,
+        H = innerHeight;
       const l = logo.getBoundingClientRect();
-      const cx = l.left + l.width / 2, cy = l.top + l.height / 2;
+      const cx = l.left + l.width / 2,
+        cy = l.top + l.height / 2;
       const s = dx / dy; // avance horizontal por cada px de bajada
       // La línea y las mitades se prolongan muy fuera de la pantalla para que,
       // al separarse, nunca asomen sus bordes exteriores
       const lejos = 3 * (W + H);
-      const yA = cy - lejos, yB = cy + lejos;
-      const xA = cx + (yA - cy) * s, xB = cx + (yB - cy) * s;
+      const yA = cy - lejos,
+        yB = cy + lejos;
+      const xA = cx + (yA - cy) * s,
+        xB = cx + (yB - cy) * s;
       // Cada mitad se agranda "lejos" px por lado (el fondo solo pinta su caja);
       // los puntos del polígono se desplazan en esa misma cantidad
       const poli = (pts: number[][]) =>
-        `polygon(${pts.map(([x, y]) => `${x + lejos}px ${y + lejos}px`).join(",")})`;
-      const [ci, cd] = [...carga.querySelectorAll<HTMLElement>(".carga__cortina span")];
+        `polygon(${pts.map(([x, y]) => `${x + lejos}px ${y + lejos}px`).join(',')})`;
+      const [ci, cd] = [
+        ...carga.querySelectorAll<HTMLElement>('.carga__cortina span')
+      ];
       for (const m of [ci, cd]) m.style.inset = `${-lejos}px`;
-      ci.style.clipPath = poli([[xA - lejos, yA], [xA, yA], [xB, yB], [xB - lejos, yB]]);
-      cd.style.clipPath = poli([[xA, yA], [xA + lejos, yA], [xB + lejos, yB], [xB, yB]]);
+      ci.style.clipPath = poli([
+        [xA - lejos, yA],
+        [xA, yA],
+        [xB, yB],
+        [xB - lejos, yB]
+      ]);
+      cd.style.clipPath = poli([
+        [xA, yA],
+        [xA + lejos, yA],
+        [xB + lejos, yB],
+        [xB, yB]
+      ]);
       // Se separan en perpendicular al corte, lo justo para salir de la pantalla
       const D = Math.hypot(W, H);
-      carga.style.setProperty("--mx", `${(dy / nd) * D}px`);
-      carga.style.setProperty("--my", `${(-dx / nd) * D}px`);
+      carga.style.setProperty('--mx', `${(dy / nd) * D}px`);
+      carga.style.setProperty('--my', `${(-dx / nd) * D}px`);
     };
 
     const terminar = () => {
@@ -147,15 +199,15 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
       temporizadores.forEach(clearTimeout);
       cortar();
       // Al salir, el hero retoma su animación mientras la cortina se abre
-      html.classList.remove("cargando");
-      html.classList.add("carga-saliendo");
-      carga.classList.add("sale");
+      html.classList.remove('cargando');
+      html.classList.add('carga-saliendo');
+      carga.classList.add('sale');
       setTimeout(() => {
-        html.classList.remove("carga-saliendo");
+        html.classList.remove('carga-saliendo');
         carga.remove();
       }, 480);
     };
-    carga.addEventListener("click", terminar);
+    carga.addEventListener('click', terminar);
 
     temporizadores.push(
       window.setTimeout(() => {
@@ -165,28 +217,28 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
         const oy = l.top + l.height * 0.6;
         bloques.forEach((b) => {
           const r = b.getBoundingClientRect();
-          b.style.setProperty("--dx", `${ox - (r.left + r.width / 2)}px`);
-          b.style.setProperty("--dy", `${oy - (r.top + r.height / 2)}px`);
+          b.style.setProperty('--dx', `${ox - (r.left + r.width / 2)}px`);
+          b.style.setProperty('--dy', `${oy - (r.top + r.height / 2)}px`);
         });
 
         bloques.forEach((b, i) => {
           temporizadores.push(
             window.setTimeout(() => {
-              b.classList.add("on");
+              b.classList.add('on');
               const k = (i + 1) / bloques.length;
               rellenar(k);
               porcentaje.textContent = `${Math.round(k * 100)}%`;
               // El cursor de la marca empuja la barra: avanza un bloque por salto
-              pista.style.setProperty("--avance", String(k));
+              pista.style.setProperty('--avance', String(k));
               if (i === bloques.length - 1) {
-                mensaje.textContent = "¡Listo!";
-                cursor.classList.add("clic"); // al llegar al final, hace clic
+                mensaje.textContent = '¡Listo!';
+                cursor.classList.add('clic'); // al llegar al final, hace clic
                 temporizadores.push(window.setTimeout(terminar, 260));
               }
-            }, i * paso),
+            }, i * paso)
           );
         });
-      }, inicio),
+      }, inicio)
     );
   }
 </script>
@@ -229,7 +281,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
 
   .carga__ventana {
     position: relative;
-    width: min(400px, 100%);
+    width: min(360px, 100%);
     background: var(--superficie);
     border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
@@ -351,31 +403,41 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     width: 28px;
     height: 28px;
     color: var(--tinta);
-    filter: drop-shadow(2px 0 0 var(--lienzo)) drop-shadow(-2px 0 0 var(--lienzo))
-      drop-shadow(0 2px 0 var(--lienzo)) drop-shadow(0 -2px 0 var(--lienzo));
+    filter: drop-shadow(2px 0 0 var(--lienzo))
+      drop-shadow(-2px 0 0 var(--lienzo)) drop-shadow(0 2px 0 var(--lienzo))
+      drop-shadow(0 -2px 0 var(--lienzo));
     transform: rotate(-8deg);
     pointer-events: none;
   }
   .carga__cursor.clic {
     transform: rotate(-8deg) scale(0.75);
   }
+  /* Marco pixel: el borde se dibuja con sombras rectas, así las esquinas quedan "mordidas" */
   .carga__bloques {
     display: flex;
     gap: 3px;
-    width: 100%;
+    width: calc(100% - 6px);
     height: 28px;
+    margin-inline: 3px;
     padding: 3px;
     background: var(--superficie);
-    border: 2px solid var(--linea);
-    border-radius: 6px;
+    box-shadow:
+      0 -3px 0 var(--linea),
+      0 3px 0 var(--linea),
+      -3px 0 0 var(--linea),
+      3px 0 0 var(--linea);
   }
   .carga__bloques i {
     flex: 1;
     display: block;
   }
+  /* Barrita pixel: contorno negro, brillo arriba-izquierda y sombra abajo-derecha */
   .carga__bloques i.on {
     background: var(--amarillo);
-    box-shadow: inset 0 0 0 1px var(--negro);
+    box-shadow:
+      inset 0 0 0 2px var(--negro),
+      inset 4px 4px 0 #fffbb0,
+      inset -4px -4px 0 var(--amarillo-acento);
   }
 
   .carga__texto {
@@ -390,7 +452,6 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     font-family: var(--fuente-titulo);
     font-size: 18px;
   }
-
 
   /* Movimiento: todo a saltos con steps(), como el resto de la web */
   @media (prefers-reduced-motion: no-preference) {
@@ -410,8 +471,9 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
       animation: carga-cortina 300ms steps(5, jump-end) both;
     }
     .carga.sale .carga__cortina {
-      filter: drop-shadow(2px 0 0 var(--linea)) drop-shadow(-2px 0 0 var(--linea))
-        drop-shadow(0 2px 0 var(--linea)) drop-shadow(0 -2px 0 var(--linea));
+      filter: drop-shadow(2px 0 0 var(--linea))
+        drop-shadow(-2px 0 0 var(--linea)) drop-shadow(0 2px 0 var(--linea))
+        drop-shadow(0 -2px 0 var(--linea));
     }
     .carga.sale .carga__cortina--i {
       --sentido: -1;
@@ -448,7 +510,10 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   }
   @keyframes carga-cortina {
     to {
-      transform: translate(calc(var(--mx, 0px) * var(--sentido)), calc(var(--my, 0px) * var(--sentido)));
+      transform: translate(
+        calc(var(--mx, 0px) * var(--sentido)),
+        calc(var(--my, 0px) * var(--sentido))
+      );
     }
   }
 
