@@ -67,6 +67,14 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
           <i></i>
           <i></i>
           <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
         </div>
         <Cursor class="carga__cursor" id="carga-cursor" />
       </div>
@@ -94,7 +102,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     const porcentaje = document.getElementById('carga-porcentaje')!;
     const cursor = document.getElementById('carga-cursor')!;
     const pista = cursor.parentElement!;
-    const paso = 75; // ms entre bloque y bloque: 16 bloques ≈ 1,2 s
+    const paso = 50; // ms entre bloque y bloque: 24 bloques ≈ 1,2 s
     const inicio = 220; // deja que la ventana termine de abrirse
     const temporizadores: number[] = [];
     let terminada = false;
@@ -223,7 +231,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
 
   .carga__ventana {
     position: relative;
-    width: min(320px, 100%);
+    width: min(360px, 100%);
     background: var(--superficie);
     border: 3px solid var(--linea);
     border-radius: var(--radio-tarjeta);
@@ -371,7 +379,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
     display: block;
   }
   /* Barrita pixel: contorno negro, brillo arriba-izquierda y sombra abajo-derecha.
-     Necesita ~12 px de ancho para leerse como pixel art: por eso son 16 en 280 px. */
+     Necesita ~11 px de ancho para leerse como pixel art: por eso son 24 en 360 px. */
   .carga__bloques i.on {
     background: var(--amarillo);
     box-shadow:
@@ -399,7 +407,7 @@ import Cursor from '@phosphor-icons/core/fill/cursor-fill.svg';
       animation: carga-abre 200ms steps(4, jump-start) both;
     }
     .carga__cursor {
-      transition: left 75ms steps(2, jump-end);
+      transition: left 50ms steps(2, jump-end);
     }
     .carga.sale .carga__ventana {
       animation: carga-cierra 200ms steps(4, jump-end) both;
