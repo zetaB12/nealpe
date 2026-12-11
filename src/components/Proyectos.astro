@@ -15,6 +15,8 @@ const proyectos = [
     rubro: 'Medicina estética',
     etiquetas: ['Web', 'Reserva de citas'],
     url: 'https://rejuvena.neal.pe',
+    // Captura de página completa: al pasar el cursor se recorre como un video de scroll
+    captura: { src: '/proyectos/rejuvena.webp', ancho: 640, alto: 4217 },
     fondo: '#EDB595',
     texto: '#000000',
     Icono: Destello
@@ -25,6 +27,7 @@ const proyectos = [
     rubro: 'Shawarma en Trujillo',
     etiquetas: ['Web', 'Carta', 'Pedidos por WhatsApp'],
     url: 'https://akari.neal.pe',
+    captura: { src: '/proyectos/akari.webp', ancho: 640, alto: 2886 },
     fondo: '#2D5496',
     texto: '#FFFFFF',
     Icono: Plato
@@ -115,7 +118,7 @@ const proyectos = [
     >
       <ul class="tarjetas" id="pista-proyectos" tabindex="0">
         {proyectos.map(
-          ({ numero, nombre, rubro, etiquetas, url, fondo, texto, Icono }) => {
+          ({ numero, nombre, rubro, etiquetas, url, fondo, texto, Icono, captura }) => {
             const Etiqueta = url ? 'a' : 'div';
             const enlace = url
               ? { href: url, target: '_blank', rel: 'noopener' }
@@ -133,6 +136,22 @@ const proyectos = [
                       <p class="proyecto__rubro">{rubro}</p>
                     </div>
                     <Icono class="proyecto__icono" aria-hidden="true" />
+                    {captura && (
+                      <div
+                        class="proyecto__captura"
+                        aria-hidden="true"
+                        style={`--duracion: ${Math.round(captura.alto / 350)}s`}
+                      >
+                        <img
+                          src={captura.src}
+                          alt=""
+                          width={captura.ancho}
+                          height={captura.alto}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
                   </div>
                   <div class="proyecto__pie">
                     <div>
@@ -512,6 +531,7 @@ const proyectos = [
   }
 
   .proyecto__portada {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -594,6 +614,39 @@ const proyectos = [
   }
   .proyecto--reservado {
     cursor: default;
+  }
+
+  /* Captura del sitio: aparece al pasar el cursor y se recorre de arriba abajo, como un video de scroll.
+     Al salir, vuelve rápido arriba y se apaga. */
+  .proyecto__captura {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 160ms steps(3, jump-end);
+  }
+  .proyecto__captura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transition: object-position 400ms ease-out;
+  }
+  @media (hover: hover) {
+    a.proyecto:hover .proyecto__captura {
+      opacity: 1;
+    }
+  }
+  a.proyecto:focus-visible .proyecto__captura {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    a.proyecto:hover .proyecto__captura img {
+      object-position: 50% 100%;
+      /* Se queda un momento en la portada y luego baja; la duración depende del largo
+         de cada captura (~350 px por segundo) para que todas bajen a la misma velocidad */
+      transition: object-position var(--duracion, 12s) linear 700ms;
+    }
   }
 
   /* Celular: una columna */
