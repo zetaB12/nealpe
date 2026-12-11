@@ -56,6 +56,14 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
           <i></i>
           <i></i>
           <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
         </div>
         <Cursor class="carga__cursor" id="carga-cursor" />
       </div>
@@ -64,8 +72,6 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
         <span id="carga-mensaje">Cargando…</span>
         <span id="carga-porcentaje" aria-hidden="true">0%</span>
       </div>
-
-      <p class="carga__dato"><b>Dato:</b> <span id="carga-dato">+5 años de experiencia.</span></p>
     </div>
   </div>
 </div>
@@ -82,10 +88,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     const porcentaje = document.getElementById("carga-porcentaje")!;
     const cursor = document.getElementById("carga-cursor")!;
     const pista = cursor.parentElement!;
-    const dato = document.getElementById("carga-dato")!;
-    // Solo datos ya confirmados (mismos que "Sobre mí"); cambia cada ~tercio de la barra
-    const datos = ["+5 años de experiencia.", "+20 proyectos desarrollados.", "Clientes en Perú y EE. UU."];
-    const paso = 75; // ms entre bloque y bloque: 16 bloques ≈ 1,2 s
+    const paso = 50; // ms entre bloque y bloque: 24 bloques ≈ 1,2 s
     const inicio = 220; // deja que la ventana termine de abrirse
     const temporizadores: number[] = [];
     let terminada = false;
@@ -175,7 +178,6 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
               porcentaje.textContent = `${Math.round(k * 100)}%`;
               // El cursor de la marca empuja la barra: avanza un bloque por salto
               pista.style.setProperty("--avance", String(k));
-              dato.textContent = datos[Math.min(datos.length - 1, Math.floor(k * datos.length - 0.001))];
               if (i === bloques.length - 1) {
                 mensaje.textContent = "¡Listo!";
                 cursor.classList.add("clic"); // al llegar al final, hace clic
@@ -359,10 +361,10 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
   }
   .carga__bloques {
     display: flex;
-    gap: 4px;
+    gap: 3px;
     width: 100%;
-    height: 44px;
-    padding: 4px;
+    height: 28px;
+    padding: 3px;
     background: var(--superficie);
     border: 2px solid var(--linea);
     border-radius: 6px;
@@ -389,15 +391,6 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
     font-size: 18px;
   }
 
-  .carga__dato {
-    width: 100%;
-    margin: 0;
-    padding-top: 12px;
-    border-top: 2px dashed var(--linea);
-    font-size: 14px;
-    line-height: 1.4;
-    min-height: calc(12px + 2px + 1.4em);
-  }
 
   /* Movimiento: todo a saltos con steps(), como el resto de la web */
   @media (prefers-reduced-motion: no-preference) {
@@ -405,7 +398,7 @@ import Cursor from "@phosphor-icons/core/fill/cursor-fill.svg";
       animation: carga-abre 200ms steps(4, jump-start) both;
     }
     .carga__cursor {
-      transition: left 75ms steps(2, jump-end);
+      transition: left 50ms steps(2, jump-end);
     }
     .carga__bloques i.on {
       animation: carga-sale 150ms steps(3, jump-start) both;
